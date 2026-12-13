@@ -1,14 +1,14 @@
 [
- {"id":"l01","who":"NON","text":"ถ้าเสียงไซเรนดังขึ้นตอนนี้ แล้วซอมบี้ระบาดทั้งเมือง...","voice":"th-TH-PremwadeeNeural","rate":"+22%","pitch":"+40Hz"},
- {"id":"l02","who":"TUSA","text":"นี่คือสิ่งแรกที่คุณต้องทำทันที!","voice":"th-TH-NiwatNeural","rate":"+5%","pitch":"-20Hz"},
- {"id":"l03","who":"TUSA","text":"ลืมภาพในหนังที่ต้องรีบขับรถออกไปตุนของที่ห้างไปได้เลย","voice":"th-TH-NiwatNeural","rate":"+18%","pitch":"-20Hz"},
- {"id":"l04","who":"TUSA","text":"เพราะรถจะติดนรกแตก และคุณจะกลายเป็นบุฟเฟต์เคลื่อนที่!","voice":"th-TH-NiwatNeural","rate":"+15%","pitch":"-20Hz"},
- {"id":"l05","who":"TUSA","text":"สิ่งแรกที่ต้องทำคือ...","voice":"th-TH-NiwatNeural","rate":"-5%","pitch":"-25Hz"},
- {"id":"l06","who":"TUSA","text":"ล็อกประตูบ้าน","voice":"th-TH-NiwatNeural","rate":"+20%","pitch":"-20Hz"},
- {"id":"l07","who":"TUSA","text":"ปิดม่านให้มิด","voice":"th-TH-NiwatNeural","rate":"+20%","pitch":"-20Hz"},
- {"id":"l08","who":"TUSA","text":"แล้วรีบเปิดก๊อกน้ำ รองน้ำใส่ทุกอย่างในบ้านให้เต็ม","voice":"th-TH-NiwatNeural","rate":"+22%","pitch":"-20Hz"},
- {"id":"l09","who":"NON","text":"ก่อนที่ระบบประปาจะหยุดทำงาน!","voice":"th-TH-PremwadeeNeural","rate":"+25%","pitch":"+50Hz"},
- {"id":"l10","who":"NON","text":"เพราะคนเราอดข้าวได้เป็นอาทิตย์...","voice":"th-TH-PremwadeeNeural","rate":"+5%","pitch":"+0Hz"},
- {"id":"l11","who":"NON","text":"แต่ขาดน้ำแค่ 3 วัน ก็จบเกมแล้ว!","say":"แต่ขาดน้ำแค่สามวัน ก็จบเกมแล้ว!","voice":"th-TH-PremwadeeNeural","rate":"+10%","pitch":"+10Hz"},
- {"id":"l12","who":"NON","text":"แล้วคุณล่ะ ถ้าซอมบี้บุกตอนนี้ สิ่งแรกที่จะคว้าคืออะไร?","voice":"th-TH-PremwadeeNeural","rate":"+18%","pitch":"+30Hz"}
+ {"id": "l01", "who": "NON", "text": "ถ้าเสียงไซเรนดังขึ้นตอนนี้ แล้วซอมบี้ระบาดทั้งเมือง...", "voice": "th-TH-NiwatNeural", "rate": "+22%", "pitch": "+0Hz"},
+ {"id": "l02", "who": "TUSA", "text": "นี่คือสิ่งแรกที่คุณต้องทำทันที!", "voice": "th-TH-NiwatNeural", "rate": "+5%", "pitch": "+0Hz"},
+ {"id": "l03", "who": "TUSA", "text": "ลืมภาพในหนังที่ต้องรีบขับรถออกไปตุนของที่ห้างไปได้เลย", "voice": "th-TH-NiwatNeural", "rate": "+18%", "pitch": "+0Hz"},
+ {"id": "l04", "who": "TUSA", "text": "เพราะรถจะติดนรกแตก และคุณจะกลายเป็นบุฟเฟต์เคลื่อนที่!", "voice": "th-TH-NiwatNeural", "rate": "+15%", "pitch": "+0Hz"},
+ {"id": "l05", "who": "TUSA", "text": "สิ่งแรกที่ต้องทำคือ...", "voice": "th-TH-NiwatNeural", "rate": "-5%", "pitch": "+0Hz"},
+ {"id": "l06", "who": "TUSA", "text": "ล็อกประตูบ้าน", "voice": "th-TH-NiwatNeural", "rate": "+20%", "pitch": "+0Hz"},
+ {"id": "l07", "who": "TUSA", "text": "ปิดม่านให้มิด", "voice": "th-TH-NiwatNeural", "rate": "+20%", "pitch": "+0Hz"},
+ {"id": "l08", "who": "TUSA", "text": "แล้วรีบเปิดก๊อกน้ำ รองน้ำใส่ทุกอย่างในบ้านให้เต็ม", "voice": "th-TH-NiwatNeural", "rate": "+22%", "pitch": "+0Hz"},
+ {"id": "l09", "who": "NON", "text": "ก่อนที่ระบบประปาจะหยุดทำงาน!", "voice": "th-TH-NiwatNeural", "rate": "+25%", "pitch": "+0Hz"},
+ {"id": "l10", "who": "NON", "text": "เพราะคนเราอดข้าวได้เป็นอาทิตย์...", "voice": "th-TH-NiwatNeural", "rate": "+5%", "pitch": "+0Hz"},
+ {"id": "l11", "who": "NON", "text": "แต่ขาดน้ำแค่ 3 วัน ก็จบเกมแล้ว!", "say": "แต่ขาดน้ำแค่สามวัน ก็จบเกมแล้ว!", "voice": "th-TH-NiwatNeural", "rate": "+10%", "pitch": "+0Hz"},
+ {"id": "l12", "who": "NON", "text": "แล้วคุณล่ะ ถ้าซอมบี้บุกตอนนี้ สิ่งแรกที่จะคว้าคืออะไร?", "voice": "th-TH-NiwatNeural", "rate": "+18%", "pitch": "+0Hz"}
 ]

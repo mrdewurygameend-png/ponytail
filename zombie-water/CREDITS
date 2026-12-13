@@ -6,7 +6,7 @@ Fonts (self-hosted in fonts/)
 
 Voices
 - Microsoft Edge neural text-to-speech via edge-tts (https://github.com/rany2/edge-tts, LGPL-3.0):
-  th-TH-PremwadeeNeural (Non), th-TH-NiwatNeural (Tusa). Generated speech from Microsoft's online service;
+  th-TH-NiwatNeural, one narrator voice for every line. Generated speech from Microsoft's online service;
   check Microsoft's terms yourself before commercial use.
 
 Music and sound
