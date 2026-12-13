@@ -1,0 +1,17 @@
+สิ่งแรกที่ต้องทำหลังซอมบี้ระบาด: third-party material
+
+Fonts (self-hosted in fonts/)
+- Kanit ExtraBold, Cadson Demak. SIL Open Font License 1.1 (fonts/OFL.txt). https://github.com/google/fonts/tree/main/ofl/kanit
+- VT323, Peter Hull. SIL Open Font License 1.1. https://github.com/google/fonts/tree/main/ofl/vt323
+
+Voices
+- Microsoft Edge neural text-to-speech via edge-tts (https://github.com/rany2/edge-tts, LGPL-3.0):
+  th-TH-PremwadeeNeural (Non), th-TH-NiwatNeural (Tusa). Generated speech from Microsoft's online service;
+  check Microsoft's terms yourself before commercial use.
+
+Music and sound
+- Original score and all sound effects synthesized in code for this film (score.py, mix.py); no samples.
+
+Picture
+- All drawings made in code for this film. Line-boil engine and face parts adapted from the
+  Lemo-Opuscar scifi-toon demo (toon.js, chars.js eye/mouth/hand). Inspired by adult-swim-era sci-fi sitcom cartoons.
