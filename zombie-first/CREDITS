@@ -1,0 +1,7 @@
+Fonts (SIL Open Font License 1.1, Google Fonts, self-hosted in fonts/):
+  Kanit ExtraBold - https://github.com/google/fonts/tree/main/ofl/kanit
+  VT323 - https://github.com/google/fonts/tree/main/ofl/vt323
+Voice: Microsoft Edge neural TTS voice th-TH-NiwatNeural, via the edge-tts package (LGPL-3.0); synthesized speech, not a recording.
+Music and sound effects: synthesized in numpy for this film (no samples). Engine: toon.js line-boil vector engine from the Lemo-Opuscar library (Sci-Fi Sitcom Toon style).
+Characters, props and portal are original; no existing show's characters, names or catchphrases are used.
+Peripheral tools: Playwright/Chromium (render), ffmpeg (mux; a 9.0 build from the imageio-ffmpeg wheel was used because the system ffmpeg is 6.1).
