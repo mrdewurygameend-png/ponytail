@@ -1,0 +1,7 @@
+out/
+music/
+voices/
+voice/*.wav
+voice/dur.json
+voice/.cache/
+events.json
