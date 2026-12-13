@@ -1,0 +1,9 @@
+ถ้า UFO บุกโลก คุณจะทำยังไง: third-party assets
+
+- Main character design: from the picture supplied by the user (reference_character.jpg); the user's own material. Redrawn in code, not copied.
+- Voice: Microsoft Edge neural TTS, voice th-TH-NiwatNeural, through the edge-tts package (LGPL-3.0), an online service under Microsoft's terms. Not Kokoro: it has no Thai voice.
+- Fonts (SIL Open Font License 1.1, https://github.com/google/fonts/tree/main/ofl): Kanit (Cadson Demak), VT323 (Peter Hull).
+- Music and sound effects: synthesized with numpy for this film (music/score.py, mix.py); no samples.
+- Picture: drawn in code with the Lemo-Opuscar style library's toon.js engine (face parts and line-boil engine from its Sci-Fi Sitcom Toon demo), with the library's render and mux tools.
+- Muxing used a static FFmpeg 7 build (BtbN FFmpeg-Builds, GPL), as a tool only; nothing of it is in the film.
+- Style reference: adult-swim-era sci-fi sitcom cartoons (grammar only; no characters, names or designs taken).

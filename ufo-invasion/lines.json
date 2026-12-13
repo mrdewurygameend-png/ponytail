@@ -1,0 +1,10 @@
+[
+{"id":"l1","who":"TAO","text":"ถ้า UFO บุกโลก… ผมมีแผนครับ","say":"ถ้ายูเอฟโอบุกโลก ผมมีแผนครับ","voice":"th-TH-NiwatNeural","rate":"-6%","pitch":"-8Hz"},
+{"id":"l2","who":"TAO","text":"แผนหนึ่ง สู้!","say":"แผนหนึ่ง สู้!","voice":"th-TH-NiwatNeural","rate":"+0%","pitch":"-4Hz"},
+{"id":"l3","who":"TAO","text":"…ไม่ไหว","say":"ไม่ไหว","voice":"th-TH-NiwatNeural","rate":"-12%","pitch":"-10Hz"},
+{"id":"l4","who":"TAO","text":"แผนสอง หนี!","say":"แผนสอง หนี!","voice":"th-TH-NiwatNeural","rate":"+0%","pitch":"-4Hz"},
+{"id":"l5","who":"TAO","text":"…ผมว่าไม่รอด","say":"ผมว่าไม่รอด","voice":"th-TH-NiwatNeural","rate":"-12%","pitch":"-10Hz"},
+{"id":"l6","who":"TAO","text":"แผนสาม เจรจา!","say":"แผนสาม เจรจา!","voice":"th-TH-NiwatNeural","rate":"+0%","pitch":"-4Hz"},
+{"id":"l7","who":"TAO","text":"เขาแค่มาขอรหัสไวไฟครับ","say":"เขาแค่มาขอรหัสไวไฟครับ","voice":"th-TH-NiwatNeural","rate":"-8%","pitch":"-8Hz"},
+{"id":"l8","who":"TAO","text":"แล้วคุณจะทำยังไง","say":"แล้วคุณจะทำยังไง","voice":"th-TH-NiwatNeural","rate":"-10%","pitch":"-6Hz"}
+]
