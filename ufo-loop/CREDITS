@@ -1,0 +1,19 @@
+Ufo-loop credits
+
+Picture: drawn entirely in code (canvas 2D, own toon engine: boiling outlines, flat fills). No image generation, no stock footage.
+Lead character: designed from the reference image supplied by the user (reference_character.jpg); the user is responsible for the rights to it.
+
+Fonts (SIL Open Font License 1.1, self-hosted in fonts/):
+  Mitr (Cadson Demak) - https://fonts.google.com/specimen/Mitr  - fonts/OFL.txt
+  VT323 (Peter Hull)  - https://fonts.google.com/specimen/VT323
+
+Voice-over: Microsoft Edge neural text-to-speech voices th-TH-NiwatNeural and th-TH-PremwadeeNeural, called through the edge-tts Python package
+  (LGPL-3.0, https://github.com/rany2/edge-tts). A cloud service: check Microsoft's terms before commercial use.
+  Voice-over lines were not machine-checked by speech-to-text (the Whisper model host is not reachable from this environment); listen before publishing.
+
+Music and sound effects: synthesised with numpy/scipy in mix.py (theremin, tuba, accordion, toy-synth, drum machine, foley). No samples, nothing to attribute.
+
+Tools: Chromium (Playwright) frame capture, ffmpeg (encode and loudness mastering), numpy, scipy, soundfile.
+Library: Lemo-Opuscar render/mux tools (github.com/lemomo-ai/lemo-opuscar), used as installed, unmodified.
+
+You are responsible for the materials you use in this film.
