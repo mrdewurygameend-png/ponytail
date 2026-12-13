@@ -1,0 +1,9 @@
+3 กฎเหล็กเอาตัวรอดเมื่อเจอ UFO (ภาค 2) — third-party assets
+
+Voice      Microsoft Edge neural TTS voice th-TH-NiwatNeural, via edge-tts (https://github.com/rany2/edge-tts, GPL-3.0 tool).
+           Generated speech; check Microsoft's terms before commercial use.
+Fonts      Mitr (Bold, SemiBold) by Cadson Demak, SIL Open Font License 1.1 — fonts/OFL-Mitr.txt
+           VT323 by Peter Hull, SIL Open Font License 1.1 — fonts/OFL-VT323.txt
+Music      Original score, synthesized in code (score.py). No samples.
+Sound      All foley and ambience synthesized in code (mix.py).
+Picture    All drawing in code (toon.js line engine adapted from the Lemo-Opuscar Sci-Fi Sitcom Toon style). Original characters.
