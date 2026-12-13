@@ -1,0 +1,14 @@
+เด็กผี คุณรู้จัก Rooney มากขนาดไหน: credits and licences
+
+Picture, characters, music and sound effects: made in code for this film (no samples, no stock footage, no generated images).
+Some engine code (toon.js line boil, instrument and foley recipes) adapted from the Lemo-Opuscar Sci-Fi Sitcom Toon demo, Copyright (c) 2026 SecondFirst Pty Ltd, trading as LemoLab, MIT License (LICENSE-MIT.txt).
+
+Voice: Microsoft Edge neural TTS, voice th-TH-NiwatNeural, through edge-tts (https://github.com/rany2/edge-tts), an online service.
+  Use of the narration is subject to Microsoft's terms; check them before commercial use, or replace it with your own recording.
+
+Fonts (SIL Open Font License 1.1, Google Fonts):
+  Mitr (Cadson Demak), subset to the characters used: https://fonts.google.com/specimen/Mitr
+  VT323 (Peter Hull): https://fonts.google.com/specimen/VT323
+
+Names and facts: Wayne Rooney's name is spoken and subtitled only; he is drawn as an unnamed cartoon stand-in seen from behind.
+No club crests, league or competition logos, or trophy designs are reproduced; all cups are invented shapes.
