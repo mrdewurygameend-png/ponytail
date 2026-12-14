@@ -1,0 +1,6 @@
+Film: "Marshmallow Test: 1s vs 1m" (Sci-Fi Sitcom Toon style, Lemo-Opuscar library by LemoLab, https://github.com/lemomo-ai/lemo-opuscar)
+Characters, set, music and sound effects: original, drawn and synthesized in code for this film (no samples).
+Character design is based on the picture supplied by the user (their material).
+Fonts: Mitr (Bold, Medium) by Cadson Demak, SIL Open Font License 1.1, https://github.com/google/fonts/tree/main/ofl/mitr
+Voice (Thai narrator and kid): Microsoft Edge neural voices th-TH-NiwatNeural via the edge-tts package (online Microsoft speech service; check Microsoft's terms before commercial use).
+Tools: Chromium/Playwright frame capture, ffmpeg, numpy/scipy (synthesis).

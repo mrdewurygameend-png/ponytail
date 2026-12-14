@@ -1,0 +1,12 @@
+[
+{"id":"n1","who":"N","text":"หนึ่งวินาที ปะทะ หนึ่งนาที... มาร์ชเมลโลว์ เทสต์!","voice":"th-TH-NiwatNeural","rate":"-6%","pitch":"-22Hz"},
+{"id":"n2","who":"N","text":"หนึ่งวินาที!","voice":"th-TH-NiwatNeural","rate":"-4%","pitch":"-22Hz"},
+{"id":"b1","who":"B","text":"ฮึ... แค่นี้เนี่ยนะ?","voice":"th-TH-NiwatNeural","rate":"-4%","pitch":"+6Hz"},
+{"id":"n3","who":"N","text":"สิบวินาที!","voice":"th-TH-NiwatNeural","rate":"-4%","pitch":"-22Hz"},
+{"id":"b2","who":"B","text":"อ๊าก... ร้อน ร้อน ร้อน!","voice":"th-TH-NiwatNeural","rate":"+14%","pitch":"+18Hz"},
+{"id":"n4","who":"N","text":"สามสิบวินาที!","voice":"th-TH-NiwatNeural","rate":"-4%","pitch":"-22Hz"},
+{"id":"b3","who":"B","text":"หืมมม... อันนี้แหละ โคตรเพอร์เฟกต์!","voice":"th-TH-NiwatNeural","rate":"-2%","pitch":"+8Hz"},
+{"id":"n5","who":"N","text":"หนึ่งนาที!","voice":"th-TH-NiwatNeural","rate":"-10%","pitch":"-26Hz"},
+{"id":"b4","who":"B","text":"เห้ย เห้ย เห้ย ไฟลุก!","voice":"th-TH-NiwatNeural","rate":"+18%","pitch":"+24Hz"},
+{"id":"b5","who":"B","text":"สามสิบวินาที... ดีที่สุดแล้ว เชื่อผมเถอะ","voice":"th-TH-NiwatNeural","rate":"-8%","pitch":"+2Hz"}
+]
