@@ -30,3 +30,7 @@ Take the first option that fully works:
 Never cut: validation at trust boundaries, error handling that prevents data loss, security, accessibility, the calibration real hardware needs, anything the user asked for.
 
 (Yes, this file also applies to agents working on the ponytail repo itself. Especially to them.)
+
+## Character memory: @character-erenta
+
+When the user writes `@character-erenta`, use the character defined in `character/profile.json` (art: `character/character.svg`) immediately, including his flying robot companion. Apply it to whatever they ask next; do not ask to re-describe him.

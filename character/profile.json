@@ -1,0 +1,17 @@
+{
+  "name": "erenta",
+  "character_profile": {
+    "style": "2D clean digital cartoon illustration, bold clean dark outlines, flat cel-shading with soft subtle shadows, modern anime-inspired western cartoon style",
+    "subject": "Young Asian man, full body shot, standing straight facing forward",
+    "face": {"expression": "Gentle, friendly slight smile", "eyes": "Large expressive dark grey-brown eyes", "eyebrows": "Thick, neatly shaped black eyebrows", "glasses": "Thin dark-rimmed round glasses"},
+    "hair": {"color": "Dark brown-black", "style": "Curtain bangs, middle-parted medium-short hair, neat slightly layered sides"},
+    "outfit": {
+      "top": "Oversized plain matte black pullover hoodie with front kangaroo pocket, black drawstrings, ribbed cuffs and hem, small hint of white crew-neck undershirt at the collar",
+      "bottom": "Dark charcoal grey straight-leg casual pants with natural fabric folds",
+      "shoes": "Clean white low-top sneakers with white laces and light grey soles"
+    },
+    "pose": "Full-body standing pose, arms relaxed at sides, fingers slightly curled naturally, feet shoulder-width apart",
+    "background": "Solid off-white / light warm grey studio background with a soft oval ground shadow beneath the shoes"
+  },
+  "companion": "Small white flying robot: round body, dark screen face with cyan eyes, antenna, orange jet flame, hovers beside his right shoulder"
+}
