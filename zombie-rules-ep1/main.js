@@ -289,4 +289,26 @@ const EV = [
   { t: SC.r5, type: 'stamp' }, { t: 33.5, type: 'chair' }, { t: 34.0, type: 'crunch' }, { t: 34.6, type: 'crunch' }, ...BUMPS.map(t => ({ t: t + .05, type: 'thud' })), { t: 37.3, type: 'pop' }, { t: 37.75, type: 'pop' }, { t: 38.4, type: 'tap' }, { t: 39.0, type: 'tap' }, { t: 39.05, type: 'ding' },
 ];
 const TEXTS = t => { const s = SUBS.find(s => t >= s.t0 && t < s.t1); return s ? [] : []; };
+
+// ───────── cover (open with ?poster=1, 9:16) ─────────
+function drawPoster() {
+  frame(1.0); g.setTransform(1, 0, 0, 1, 0, 0); reset();
+  band(['#0f1240', '#171a55', '#22206a', '#3a2279', '#5a2a86'], 0, H);
+  for (let k = 0; k < 40; k++) fillOnly(rect(hash(k) * W, hash(k + 9) * 900, 6, 6), '#fff5c9', { boil: 0 });
+  shape(ell(950, 90, 60, 60, 40), { fill: '#fff0b5', lw: 7 });
+  for (let k = 0; k < 9; k++) { const h = 260 + hash(k * 2.7) * 360; fillOnly(rect(k * 125 - 20, 1700 - h, 120, h), '#1a1448', { boil: 0 }); }
+  shape([[470, 0], [610, 0], [W + 160, 1760], [-160, 1760]], { fill: 'rgba(110,255,225,.16)', stroke: false, boil: 0 });   // spotlight
+  fillOnly(rect(0, 1700, W, 300), '#1b1530', { boil: 0 }); stroke([[0, 1700], [W, 1700]], 7);
+  zombiesAt([[70, 1720, .9, 0], [250, 1740, .8, 1.5], [830, 1740, .8, 2.2], [1010, 1720, .9, .8]].map(([x, y, s, p]) => [x, y, s, p]), 1.0);
+  person({ x: 540, y: 1730, s: 1.7, face: 1, glasses: true, lid: .4, look: [0, 0], brow: .2, mouth: { o: .3, w: 1.2, sm: 1 }, aL: [-100, -128], aR: [150, -430], bendR: -30, tilt: .05 });
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  const T = (str, y, size, fill, sh, rot) => { g.save(); g.translate(W / 2, y); g.rotate(rot); g.font = `900 ${size}px Kanit`; g.lineWidth = size * .2; g.strokeStyle = INK; if (sh) { g.fillStyle = sh; g.strokeText(str, 6, 10); g.fillText(str, 6, 10); } g.strokeText(str, 0, 0); g.fillStyle = fill; g.fillText(str, 0, 0); g.restore(); };
+  T('ซอมบี้', 470, 250, '#ffe14d', '#ff3d5a', -.03);
+  T('บุกโลก', 690, 200, '#ffe14d', '#ff3d5a', -.03);
+  T('กฎ 5 ข้อเมื่อ', 220, 110, '#fff', '#ff3d5a', -.03);
+  g.fillStyle = '#ff8f2e'; g.strokeStyle = INK; g.lineWidth = 8; g.beginPath(); g.roundRect(70, 1480, 230, 84, 28); g.fill(); g.stroke(); g.font = '900 56px Kanit'; g.fillStyle = '#fff'; g.fillText('EP.1', 185, 1526);
+  g.font = '800 58px Kanit'; g.lineWidth = 14; g.strokeStyle = '#000'; const cap = 'รอดแบบมีสไตล์ ใน 40 วินาที!'; g.strokeText(cap, W / 2, 1830); g.fillStyle = '#fff'; g.fillText(cap, W / 2, 1830);
+  g.restore();
+}
+if (new URLSearchParams(location.search).has('poster')) window.render = () => drawPoster(); else
 window.render = render; window.DUR = DUR; window.EV = EV; window.TEXTS = TEXTS; window.SUBS = SUBS; window.VO = VO; window.READY = true;
