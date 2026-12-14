@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" stroke="#1a1a1f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect width="400" height="800" fill="#efebe4" stroke="none"/>
+<ellipse cx="200" cy="768" rx="115" ry="14" fill="#000" opacity=".15" stroke="none"/>
+<!-- pants -->
+<path d="M138 470H262L268 735H208L200 540L192 735H132Z" fill="#3b3e44"/>
+<path d="M200 540V480" stroke-width="2"/><path d="M150 600q8 10 2 25M250 610q-8 10-2 25" stroke-width="2" fill="none"/>
+<!-- shoes -->
+<path d="M126 735H192V752Q192 764 180 764H128Q118 762 120 748Z" fill="#fff"/>
+<path d="M208 735H274L280 748Q282 762 272 764H220Q208 764 208 752Z" fill="#fff"/>
+<path d="M120 756H192M208 756H280" stroke="#b9bcc2" stroke-width="5"/>
+<!-- hands -->
+<circle cx="88" cy="500" r="13" fill="#f2d0b0"/><circle cx="312" cy="500" r="13" fill="#f2d0b0"/>
+<!-- sleeves -->
+<path d="M118 225Q92 235 84 300L78 470H108L128 300Z" fill="#17171a"/>
+<path d="M282 225Q308 235 316 300L322 470H292L272 300Z" fill="#17171a"/>
+<path d="M78 470H108V488H78ZM292 470H322V488H292Z" fill="#26262b"/>
+<!-- hoodie body -->
+<path d="M128 225Q160 205 200 205Q240 205 272 225L284 300L282 480H118L116 300Z" fill="#17171a"/>
+<path d="M118 480H282V500H118Z" fill="#26262b"/>
+<path d="M140 400H260L252 470H148Z" fill="#101013"/>
+<!-- neck, collar -->
+<path d="M180 190H220V215H180Z" fill="#e6c09c"/>
+<path d="M165 206Q200 236 235 206" fill="#fff"/>
+<path d="M158 205Q200 250 242 205Q200 216 158 205Z" fill="#17171a"/>
+<path d="M186 232V290M214 232V290" stroke="#2a2a30" stroke-width="3"/>
+<!-- head -->
+<ellipse cx="200" cy="135" rx="58" ry="66" fill="#f2d0b0"/>
+<!-- hair -->
+<path d="M140 140Q132 60 200 58Q268 60 260 140Q252 100 238 90Q216 110 200 100Q184 110 162 90Q148 100 140 140Z" fill="#241c18"/>
+<path d="M200 100Q196 80 200 60" stroke-width="2" fill="none"/>
+<!-- glasses -->
+<circle cx="174" cy="145" r="17" fill="#fff" fill-opacity=".15" stroke-width="3"/><circle cx="226" cy="145" r="17" fill="#fff" fill-opacity=".15" stroke-width="3"/>
+<path d="M191 143Q200 138 209 143M157 143L142 140M243 143L258 140" stroke-width="3" fill="none"/>
+<!-- face -->
+<ellipse cx="174" cy="146" rx="6" ry="8" fill="#3f3a38" stroke="none"/><ellipse cx="226" cy="146" rx="6" ry="8" fill="#3f3a38" stroke="none"/>
+<path d="M158 120Q174 112 190 120M210 120Q226 112 242 120" stroke-width="6" fill="none"/>
+<path d="M200 150v12" stroke-width="2" fill="none"/>
+<path d="M184 180Q200 192 216 180" stroke-width="3" fill="none"/>
+</svg>
