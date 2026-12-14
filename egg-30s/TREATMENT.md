@@ -1,32 +1,33 @@
-# ไข่ดาว 30 วินาที — Brick Toy (3D blocky cartoon)
+# ไข่ดาว 1 นาที: Brick Toy (3D blocky cartoon), 30 s, no dialogue
 
 ## Three structures
-1. **Countdown that fails** — three beats stamped 1s / 10s / 30s; calm → sizzling → disaster; ends on the same line it began (loop).
-2. Before/after — one clean egg, one burnt egg, side by side.
-3. How-to recipe — steps in order, ironic ending.
+1. **Countdown that fails.** Three beats stamped **10 วิ / 30 วิ / 1 นาที**: calm, then sizzling, then disaster; a brick wipe loops the last frame into the first.
+2. Before/after: a clean egg and a burnt egg side by side.
+3. A recipe how-to with an ironic ending.
 
-**Chosen: 1.** The script already is a countdown; the loop line "…1 วินาที…" lets the last frame cut into the first.
+**Chosen: 1.** It is a pure gag film with no dialogue: the comedy is carried by the **reaction SFX** (slide whistle, boing, record scratch, sad trombone, crickets) and the **character's reactions** (smug, deadpan twitch, panic behind a pot lid).
 
 ## Logline
-A smug office guy in glasses fries an egg with a poker face while everything burns around him — and does it again.
+A smug brick office guy in glasses fries an egg with a poker face while everything burns around him.
 
-## Setting (resolves the brief)
-Outdoor wooden dining table in harsh noon sun; portable burner + pan on the table; plate of red chilli / spicy fried chicken beside it. The guy sits behind the stove in an apron. "Narrow kitchen" smoke = smoke filling the frame.
+## Setting
+A brick dining table on a green baseplate on a real walnut table in hard noon sun. A brick burner and pan sit on the table, with a plate of red chillies and spicy fried chicken beside them. He stands behind it in an apron and holds a spatula.
 
-## Shots
-| t | shot | camera | why |
+## Shots and reactions
+| t | camera | action / reaction | SFX |
 |---|---|---|---|
-| 0–8 | pan close-up → character medium | slow push-in on bubbling oil (0–6.4), quick pull-back (6.4–7.2) to reveal smirk | calm threat, then reveal face |
-| 9–19 | pan side → face | orbit left ~70° around pan, punch zoom on face at ~17 | oil spits, he stays deadpan |
-| 20–30 | face → wide | smooth zoom-out + crane down: smoke, burnt egg, lid held up as shield; hold last 1.5 s on a frame that matches 0:00 | scale reveal + loop |
+| 0–6.2 | slow push in, high, on bubbling oil | egg drops in at 1.0 | plop, sizzle, stamp pop "10 วิ" |
+| 6.2–7.0 | quick pull back to medium | smug face, brow waggle, spatula thumbs-up, glasses glint | slide whistle up, "ting" |
+| 8.6–16.6 | orbit left from the side of the pan to the face | oil spits hit him 5×; each hit is a tiny head jerk, still deadpan; sweat builds | pew + pop per spit, small boing per flinch |
+| 16.6–19 | punch zoom on the face | eye twitch ×3, oil drop on the glasses | record scratch, twitch boings |
+| 19.2–27.6 | smooth zoom out and crane down to a low wide shot (scale reveal on the real table) | smoke engulfs; panic face (22.4); grabs a pot lid and hides behind it (23.6); shifty eyes | slide whistle down, lid clang, smoke-alarm beeps |
+| 27.6–29.3 | hold wide | burnt egg, smoke tower | sad trombone, then near-silence and crickets |
+| 29.3–30 / 0–0.45 | a red brick sweeps over the lens | loop | whoosh + click |
 
-## Cue map (24 fps, ~100 bpm feel, ukulele + glockenspiel + toy piano pizzicato)
-- 0.8 egg drop (plop+sizzle start) · 1.0 voice 1 · 7.0 pull-back whoosh + sting
-- 9.0 sizzle ramps · 9.4 voice 2 · oil-spit pops at 12, 14, 15.5, 17 · punch-zoom thump 17.2
-- 20.0 smoke whoosh · 20.5 voice 3 · lid clack 25 · near-silence 27–28 (one sizzle, a bird) · 28.5 "…1 วินาที…" · cut at 30.
+## Sound
+- Bed: outdoor air and a distant bird.
+- Sizzle that grows by section.
+- Music: ukulele plucks and glockenspiel at 120 bpm through A and B; it thins out in C and drops out under the trombone and crickets (the silence before the end).
 
-## Sound design
-ambience: outdoor air + distant bird · foley: sizzle (filtered noise, intensity by section), oil pops, brick clicks, lid clack, whooshes · music: ukulele/glock/toy piano, ducked under voice, drops out 27–28.
-
-## Titles/subtitles
-Thai, Fredoka-like rounded face (Noto Sans Thai Looped Bold), on a dark rounded pill with a brick icon; big stamp "1s / 10s / 30s" pops in on 12 fps steps.
+## Type
+Thai stamp tiles ("10 วิ", "30 วิ", "1 นาที") in Noto Sans Thai Looped Bold on a yellow brick tile, popping in on 12 fps steps. No subtitles, because there is no dialogue.

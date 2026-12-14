@@ -28,3 +28,6 @@ benchmarks/agentic/fixtures/
 # Claude Code writes these when it loads the band's hooks module from this folder
 .claude-plugin/types/
 /tsconfig.json
+egg-30s/out/
+egg-30s/stills/
+egg-30s/events.json
