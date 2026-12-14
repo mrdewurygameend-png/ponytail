@@ -1,0 +1,44 @@
+[
+ {
+  "id": "en_noway",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+0%",
+  "text": "No way!"
+ },
+ {
+  "id": "en_slay",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+0%",
+  "text": "You slay!"
+ },
+ {
+  "id": "en_slay3",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+10%",
+  "text": "Slay! Slay! Slay!"
+ },
+ {
+  "id": "en_anyway",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+0%",
+  "text": "Anyway!"
+ },
+ {
+  "id": "en_recap",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+15%",
+  "text": "No way! Slay! Anyway!"
+ },
+ {
+  "id": "en_nottoday",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+0%",
+  "text": "Not today!"
+ },
+ {
+  "id": "en_final",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+10%",
+  "text": "No way! You slay! Anyway... homework? Not today!"
+ }
+]
