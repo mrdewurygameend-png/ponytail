@@ -1,0 +1,18 @@
+Cookie Shrink — credits for third-party material
+
+Characters: the glasses boy and the tiny robot are the user's own characters, redrawn in code.
+Brand: "KOOKIE-9" is fictional; no real brand appears.
+
+Fonts (SIL Open Font License 1.1, Google Fonts, github.com/google/fonts):
+  Mitr (Cadson Demak) — subtitles and speaker pills
+  Titan One (Rodrigo Fuenzalida) — year tag, pack label
+  VT323 (Peter Hull) — loaded, reserved for terminal text
+
+Voices (text-to-speech):
+  Thai lines: Microsoft Edge neural voice th-TH-NiwatNeural via edge-tts (github.com/rany2/edge-tts, GPL-3.0 tool);
+    Microsoft's terms apply to the generated audio — check them before commercial use.
+  English narrator: Kokoro-82M (Apache-2.0) via kokoro-onnx (MIT), voice am_puck.
+
+Music and sound effects: original, synthesized in code (numpy/scipy). Synth instruments adapted from the
+Lemo-Opuscar library's Sci-Fi Sitcom Toon demo (see the library's LICENSE); foley from its core/audio/sfx.py.
+Engine: toon.js from the same demo (screen-space line boil, constant line width).

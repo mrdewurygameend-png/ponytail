@@ -1,0 +1,6 @@
+[
+ {"id":"b1","text":"โอ้โห... ไส้ฟูแน่นเต็มคำเลย!","voice":"th-TH-NiwatNeural","rate":"+8%","pitch":"+6Hz"},
+ {"id":"b2","text":"หืม? เดี๋ยวนะ... ไส้บางลงเฉยเลย?","voice":"th-TH-NiwatNeural","rate":"+4%","pitch":"+4Hz"},
+ {"id":"b3","text":"เฮ้ย... ไส้มันหายไปไหนครึ่งนึงแล้วเนี่ย?!","voice":"th-TH-NiwatNeural","rate":"+14%","pitch":"+10Hz"},
+ {"id":"b4","text":"อ้าว?! เปิดซองมา... ไม่มีคุกกี้เลยหรอเนี่ย!!","voice":"th-TH-NiwatNeural","rate":"+16%","pitch":"+14Hz"}
+]
