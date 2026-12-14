@@ -1,0 +1,8 @@
+ไข่ดาว 1 นาที: credits for third-party assets
+
+- Font: Noto Sans Thai Looped, by the Noto Project Authors, under the SIL Open Font License 1.1 (github.com/google/fonts/tree/main/ofl/notosansthailooped).
+- HDRI: "Photo Studio Loft Hall", from Poly Haven, CC0.
+- Walnut wood texture: from Poly Haven, CC0.
+- Brick geometry and materials: bricks.js, from the Lemo-Opuscar library (see the library's LICENSE).
+- Sound: every effect and all the music are synthesized in code (sfx.py and pluck.py from the Lemo-Opuscar library). No samples or recordings are used.
+- There is no voice.
