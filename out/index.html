@@ -534,11 +534,6 @@ function cover() {
   actor(bot(t, '#ff3030', 0.6), 330, -560, 1.25, 0.1, { from: 1, dark: 0.45 });
   vignette('rgba(60,0,0,0.8)');
   bigText(['6 กฎ', 'ติดเกาะร้าง!'], W / 2, 400, 190, 1, ['#ffd400', '#fff']);
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.save(); ctx.translate(W / 2, 1620); ctx.rotate(0.03);
-  ctx.fillStyle = '#e11d1d'; ctx.beginPath(); ctx.roundRect(-400, -95, 800, 190, 40); ctx.fill();
-  ctx.font = '800 110px Kanit'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
-  ctx.fillText('ข้อ 6 หักมุม!', 0, 8); ctx.restore();
 }
 window.cover = cover;
 window.render = render;
