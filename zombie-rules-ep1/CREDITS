@@ -1,0 +1,7 @@
+Zombie Rules Ep1 — asset sources & licences
+Picture      Drawn procedurally in code (main.js; toon.js / chars.js are the Lemo-Opuscar Sci-Fi Sitcom Toon engine files, copied). All characters are original.
+Music        Original score synthesized in code (mix.py, numpy). No samples.
+Sound FX     Synthesized in code (mix.py + core/audio/sfx.py). No samples.
+Voice        Thai narration: Microsoft Edge TTS (edge-tts), voice th-TH-NiwatNeural. Online service; check Microsoft's terms before commercial use.
+Fonts        Kanit (Cadson Demak), Google Fonts, SIL Open Font License 1.1 (fonts/Kanit-Black.ttf, Kanit-ExtraBold.ttf, unmodified).
+Style        Inspired by adult-swim-era sci-fi sitcom cartoons. No existing characters, names, catchphrases or logos are used.
