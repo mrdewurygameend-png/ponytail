@@ -519,6 +519,28 @@ function render(t) {
   if (t >= 49.25) flash(t < 49.65 ? prog(t, 49.25, 49.65) : 1 - prog(t, 49.65, 50));
   ctx.setTransform(1, 0, 0, 1, 0, 0);
 }
+
+function cover() {
+  const t = 2;
+  sky('#ff9a5a', '#f6d6a8'); clouds(t + 90, 0.5);
+  cam(ctx, 60, -260, 1.0, -0.04, 0, t);
+  seaAndSand(t, -1400, 1600, { ...DAY, sea: '#3f8fb0', sand: '#e6c58e' });
+  palm(560, 450, 1300, -0.18, t);
+  sos(-60, 640, 1.2, 0, t);
+  ctx.fillStyle = '#5b5148'; ctx.beginPath(); ctx.ellipse(470, 260, 190, 120, 0, 0, 7); ctx.fill();
+  tally(365, 250, 6, 1);
+  groundShadow(-150, 420, 170);
+  actor(man({ face: 'shock', look: 1, armL: 0.5 }), -150, 410, 1.15, 0, { from: 1, tint: 'rgba(120,0,0,0.15)' });
+  actor(bot(t, '#ff3030', 0.6), 330, -560, 1.25, 0.1, { from: 1, dark: 0.45 });
+  vignette('rgba(60,0,0,0.8)');
+  bigText(['6 กฎ', 'ติดเกาะร้าง!'], W / 2, 400, 190, 1, ['#ffd400', '#fff']);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.save(); ctx.translate(W / 2, 1620); ctx.rotate(0.03);
+  ctx.fillStyle = '#e11d1d'; ctx.beginPath(); ctx.roundRect(-400, -95, 800, 190, 40); ctx.fill();
+  ctx.font = '800 110px Kanit'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
+  ctx.fillText('ข้อ 6 หักมุม!', 0, 8); ctx.restore();
+}
+window.cover = cover;
 window.render = render;
-window.ready = document.fonts.load('800 60px Kanit', 'ทดสอบ').then(() => document.fonts.load('500 60px Kanit', 'ทดสอบ'));
+window.ready = document.fonts.load('800 60px Kanit', 'ทดสอบ 0123456789 SOS!?').then(() => document.fonts.load('500 60px Kanit', 'ทดสอบ'));
 </script></body></html>
