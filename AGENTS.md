@@ -33,4 +33,8 @@ Never cut: validation at trust boundaries, error handling that prevents data los
 
 ## Character memory: @character-erenta
 
-When the user writes `@character-erenta`, use the character defined in `character/profile.json` (art: `character/character.svg`) immediately, including his flying robot companion. Apply it to whatever they ask next; do not ask to re-describe him.
+When the user writes `@character-erenta`, use the character immediately, with no re-description:
+
+1. The exact code is `character/character.svg` (checksum in `character/character.sha256`). Never redraw him from `profile.json`; that file is reference text only.
+2. Start every new picture with `cp character/character.svg character/<new-name>.svg`, then change only the parts the user asked for (each part is labelled by an SVG comment: pants, shoes, hands, sleeves, hoodie body, neck/collar, head, hair, glasses, face, robot buddy).
+3. Never edit `character/character.svg` itself. Check it first: `sha256sum -c character/character.sha256`.
