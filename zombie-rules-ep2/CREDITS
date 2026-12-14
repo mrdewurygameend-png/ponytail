@@ -1,0 +1,4 @@
+Picture, score and sound effects: generated in code for this film (toon engine from the Lemo-Opuscar scifi-toon kit, MIT/library licence).
+Voice: Microsoft Edge neural TTS, th-TH-NiwatNeural (online service; check Microsoft's terms before commercial use).
+Fonts (SIL OFL 1.1, Google Fonts): Mitr Bold, VT323.
+ffmpeg 7.0.2 static build (GPL) used only for encoding.
