@@ -1,0 +1,15 @@
+วิธีเอาตัวรอดจาก UFO — Ep.2 กฎข้อ 6–8
+
+ตัวละคร "ครูต้น": ออกแบบโดยเจ้าของผลงาน (อ้างอิงจากภาพ Ep.1 ที่ผู้ใช้ส่งมา) วาดใหม่ด้วยโค้ด
+หัวหน้า เพื่อนร่วมงาน ออฟฟิศ ยาน UFO: วาดด้วยโค้ดสำหรับหนังเรื่องนี้
+
+เสียงพากย์: Microsoft Edge TTS (th-TH-NiwatNeural) ผ่าน edge-tts (https://github.com/rany2/edge-tts)
+  เป็นบริการออนไลน์ของ Microsoft — การนำไปใช้เชิงพาณิชย์ ให้ตรวจเงื่อนไขการใช้งานของ Microsoft เอง
+ดนตรีประกอบและเสียงเอฟเฟกต์: สังเคราะห์ด้วยโค้ดทั้งหมด (numpy/scipy) ไม่มีแซมเปิลจากภายนอก
+
+ฟอนต์:
+  Mitr — Cadson Demak, SIL Open Font License 1.1 (https://github.com/google/fonts/tree/main/ofl/mitr)
+  Kanit — Cadson Demak, SIL Open Font License 1.1 (https://github.com/google/fonts/tree/main/ofl/kanit)
+
+โค้ด: engine เส้นเดือด (toon.js) และส่วนตา ปาก มือ ใน chars.js ดัดแปลงจาก Lemo-Opuscar scifi-toon demo, MIT License
+  (https://github.com/lemomo-ai/lemo-opuscar)
