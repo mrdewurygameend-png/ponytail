@@ -1,0 +1,9 @@
+แรปสายฟ้าแลบ อาหารไทยทะลุจักรวาล — third-party assets
+
+Voice      Microsoft Edge neural TTS, voice th-TH-PremwadeeNeural, generated through edge-tts (https://github.com/rany2/edge-tts, LGPL-3.0).
+           Generated speech is subject to Microsoft's terms for its online speech service; check them before commercial use.
+Font       Kanit ExtraBold by Cadson Demak, SIL Open Font License 1.1 (https://fonts.google.com/specimen/Kanit), subset in fonts/.
+Music      Original score, synthesized in code (mix.py). No samples.
+Sound FX   Synthesized in code (mix.py, core/audio/sfx.py). No recordings.
+Pictures   Drawn in code (toon.js, chars.js, dishes.js, world.js). Characters are original. Style inspired by adult-swim-era sci-fi sitcom cartoons.
+Script     Provided by the user.
