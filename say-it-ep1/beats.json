@@ -1,0 +1,123 @@
+{
+  "_note": "Single source of truth: score, mix, voice placement, subtitles and picture all read this. 150 BPM, bar = 1.6 s, beat = 0.4 s. cuts are in bars; voice t in seconds.",
+  "bpm": 150,
+  "offset": 0.0,
+  "dur": 40.0,
+  "fade_out": [
+    39.4,
+    40.0
+  ],
+  "cuts": {
+    "hook": 0,
+    "eye": 1,
+    "q": 2,
+    "noway": 3,
+    "slay": 5,
+    "anyway": 7,
+    "recap": 9,
+    "room": 11,
+    "homework": 12,
+    "freeze": 13,
+    "ma": 15,
+    "reveal": 16,
+    "merge": 18,
+    "cta": 22,
+    "end": 24.5
+  },
+  "silence": [
+    24.0,
+    25.6
+  ],
+  "voice": [
+    {
+      "id": "th01_hook",
+      "t": 0.5,
+      "sub": "เพื่อนชวนทำการบ้านตอนตีสอง ปฏิเสธแบบเท่ๆ เป็นภาษาอังกฤษ 2 คำ ว่าไง?"
+    },
+    {
+      "id": "th02_noway",
+      "t": 4.8,
+      "sub": "เห็นแล้วช็อก ต้องร้องว่า"
+    },
+    {
+      "id": "en_noway",
+      "t": 6.2,
+      "sub": "No way! = ไม่จริงอ่ะ!"
+    },
+    {
+      "id": "th03_noway2",
+      "t": 6.9,
+      "sub": "ไม่จริงอ่ะ!"
+    },
+    {
+      "id": "en_noway",
+      "t": 7.5,
+      "sub": "No way!"
+    },
+    {
+      "id": "th04_slay",
+      "t": 8.15,
+      "sub": "แต่งตัวปังเกิ๊น บอกเลยว่า"
+    },
+    {
+      "id": "en_slay",
+      "t": 9.6,
+      "sub": "You slay! = ปังมาก!"
+    },
+    {
+      "id": "th05_slay2",
+      "t": 10.3,
+      "sub": "ปังมาก ตัวแม่!"
+    },
+    {
+      "id": "th06_anyway",
+      "t": 11.2,
+      "sub": "เปลี่ยนเรื่องไวๆ พูดว่า"
+    },
+    {
+      "id": "en_anyway",
+      "t": 12.4,
+      "sub": "Anyway! = ช่างมันเถอะ"
+    },
+    {
+      "id": "th07_anyway2",
+      "t": 13.0,
+      "sub": "ช่างมันเถอะ เอาเป็นว่า..."
+    },
+    {
+      "id": "en_recap",
+      "t": 14.4,
+      "sub": "No way! Slay! Anyway!"
+    },
+    {
+      "id": "th09_setup",
+      "t": 17.8,
+      "sub": "แล้วถ้าเพื่อนชวนทำการบ้านตอนตีสองล่ะ?"
+    },
+    {
+      "id": "th10_dare",
+      "t": 21.2,
+      "sub": "พูดออกมาเลย! 3... 2... 1..."
+    },
+    {
+      "id": "en_nottoday",
+      "t": 25.6,
+      "sub": "Not today!"
+    },
+    {
+      "id": "th11_reveal",
+      "t": 26.6,
+      "sub": "วันนี้ไม่ได้หรอก"
+    },
+    {
+      "id": "en_final",
+      "t": 30.4,
+      "sub": "No way! You slay! Anyway... homework? Not today!"
+    },
+    {
+      "id": "th13_cta",
+      "t": 35.6,
+      "sub": "ถ้าอยากดู Ep ถัดไป กดไลก์ กดติดตามไว้เลย"
+    }
+  ]
+}
