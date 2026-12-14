@@ -2,6 +2,7 @@
 import { clamp, lerp, seg, ss, eo, ei, eio, back, hash, TAU } from '/core/lib.js';
 import { W, H, INK, init, frame, g, push, pop, translate, rotate, scale, shape, fillOnly, stroke, ell, rr, rect, spline, dot, text, reset } from './toon.js';
 import { person } from './art.js';
+import { cover } from './cover.js';
 import { DUR, VO, SEC, secAt, TAGS, subCues, EV, MUTE } from './story.js';
 
 init(document.getElementById('c'));
@@ -251,4 +252,4 @@ function render(t) {
   ({ A, B, C, D: Dd, E: Ee })[secAt(Math.min(t, DUR - 1e-3))](t);
   overlay(t);
 }
-window.render = render; window.DUR = DUR; window.EV = EV; window.SUBS = SUBS; window.MUTE = MUTE; window.READY = true;
+window.render = new URLSearchParams(location.search).has('cover') ? cover : render; window.DUR = DUR; window.EV = EV; window.SUBS = SUBS; window.MUTE = MUTE; window.READY = true;
