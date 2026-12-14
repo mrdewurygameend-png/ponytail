@@ -16,3 +16,4 @@ $PY "$HERE/mix.py"
 node core/render/video.mjs "$HERE" --fps 24 --size 1080x1920 --out "$HERE/out/video.mp4"
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/ufo-ep2.mp4" 24
 ffmpeg -loglevel error -y -ss 29 -i "$HERE/ufo-ep2.mp4" -frames:v 1 -q:v 2 "$HERE/poster.jpg"
+node core/render/still.mjs "$HERE" 30 --q cover=1 --prefix cover_ --size 1080x1920 --out "$HERE/out" && cp "$HERE/out/cover_30.jpg" "$HERE/cover.jpg"

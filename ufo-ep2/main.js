@@ -343,8 +343,32 @@ function cta(t) {
   push(); translate(W / 2, 1640); scale(b2); shape(rr(-300, -70, 600, 140, 60), { fill: '#ff5a4a', lw: 9 }); text('กดติดตาม', 0, 4, { font: '900 84px "Kanit"', fill: '#fff' }); pop();
 }
 
+// —— thumbnail cover (?cover=1): same characters and palette, Ep.1 layout ——
+function drawCover(t) {
+  cam(540, 960, 1);
+  bands(SKY, -200, 2200, -200, 1300);
+  for (let i = 0; i < 70; i++) dot(hash(i * 3.7) * 1080, hash(i * 9.1) * 1920, 2.5 + hash(i) * 3, '#ffffff');
+  fillOnly(rect(-200, 1640, 1500, 400), '#1a1440', { boil: 0 });                       // ground
+  for (let k = 0; k < 9; k++) fillOnly(rect(-40 + k * 130, 1500 - hash(k * 5) * 260, 110, 300), '#1f1850', { boil: .2 });   // city
+  beam(t, 540, 140, 540, 1760, 260, 1000);
+  ufo(540, 60, .95, t);
+  mug(230, 760, -.5); folder(860, 820, .35, .8); chair(170, 1330, .6);
+  ton({ ...TON(t), x: 540, y: 1660, s: .95, lid: 0, brow: 1, look: [0, -.2], mouth: { o: .85, w: 1.1, sm: -.4 }, sweat: .3,
+    armL: { h: [-150, -230], bend: 40 }, armR: { h: [150, -230], bend: -40 }, legL: [-30, -20], legR: [30, 0], tilt: -.05 });
+  reset(); screenRect(BEAM, .08);
+  reset(); translate(540, 260); rotate(-.03);
+  text('วิธีเอาตัวรอดจาก', 0, -40, { font: '900 92px "Kanit"', fill: '#fff4d6', outlineW: 20, outlineCol: INK });
+  text('UFO', 12, 132, { font: '900 220px "Kanit"', fill: '#ff6fa3', outlineW: 28, outlineCol: INK });
+  text('UFO', 0, 120, { font: '900 220px "Kanit"', fill: '#ffe066', outlineW: 28, outlineCol: INK });
+  reset(); translate(540, 1790); rotate(-.03);
+  shape(rr(-440, -60, 190, 120, 40), { fill: '#f08a2c', lw: 8 }); text('EP.2', -345, 4, { font: '900 66px "Kanit"', fill: '#fff' });
+  text('กฎข้อ 6–8', 112, 12, { font: '900 150px "Kanit"', fill: '#ff6fa3', outlineW: 24, outlineCol: INK });
+  text('กฎข้อ 6–8', 100, 0, { font: '900 150px "Kanit"', fill: '#ffe066', outlineW: 24, outlineCol: INK });
+}
+const COVER = new URLSearchParams(location.search).has('cover');
 function render(t) {
   frame(t);
+  if (COVER) { screenRect('#000'); drawCover(t); return; }
   screenRect('#000');
   SH[shotAt(t)[2]](t);
   titleCard(t); ruleTag(t); subs(t); cta(t);
