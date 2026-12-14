@@ -1,0 +1,19 @@
+ไคจูตื่น (Kaiju Wakes): credits for third-party material
+
+Picture: drawn entirely in code (canvas 2D). Characters, kaiju, sets and props are original.
+  Vector line-boil engine adapted from the Lemo-Opuscar library's scifi-toon demo (toon.js).
+
+Font
+  Kanit ExtraBold, Cadson Demak, SIL Open Font License 1.1 (fonts/OFL.txt)
+  https://github.com/google/fonts/tree/main/ofl/kanit
+
+Voice
+  Narration synthesized with Microsoft Edge neural TTS (voice th-TH-NiwatNeural) through edge-tts
+  (https://github.com/rany2/edge-tts, LGPL-3.0). An online Microsoft service: check Microsoft's terms
+  before commercial use of the voice.
+
+Music and sound effects
+  Original, synthesized in numpy/scipy for this film (score.py, mix.py; helper functions from the
+  Lemo-Opuscar library's core/audio/sfx.py). No samples.
+
+Tools: Lemo-Opuscar library (render, mux, srt tools), headless Chromium, ffmpeg.

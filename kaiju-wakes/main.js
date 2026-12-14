@@ -263,7 +263,7 @@ function skyView(x0, y0, w, h, t, { kaijuP = null, tailP = null, tankFly = 0 } =
   B.forEach(([u, hh, ww], i) => {
     const bx = x0 + u * w, by = y0 + h * hh, bw = w * ww;
     shape(rect(bx, by, bw, h), { fill: i % 2 ? C.bld : C.bld2, lw: 5, shade: () => { for (let r = 0; r < 8; r++) for (let c = 0; c < 3; c++) fillOnly(rect(bx + 10 + c * bw / 3.2, by + 20 + r * 44, bw / 5, 22), C.win, { boil: .2 }); } });
-    if (i === 3) {   // rooftop water tank (it flies off when the tail hits)
+    if (i === 3 && !kaijuP) {   // rooftop water tank (it flies off when the tail hits)
       const fly = tankFly, tx_ = bx + bw * .5 - fly * 260, ty = by - 30 - Math.sin(fly * Math.PI) * 180 + fly * 40;
       push(); translate(tx_, ty); rotate(-fly * 5);
       shape(rr(-26, -30, 52, 46, 8), { fill: '#d9d4c4', lw: 5 }); pop();
@@ -393,10 +393,10 @@ SH.sea = (t) => {
 SH.tilt = (t) => {
   const u = eio(seg(t, 6.0, 10.4));
   const stomp = T.stomps.reduce((a, s) => a + Math.max(0, 1 - (t - s) / .5) * (t >= s ? 1 : 0), 0);
-  cam(540, lerp(-660, -4300, u), 1, { sh: 5 + stomp * 34, t });
+  cam(540, lerp(-660, -3650, u), 1, { sh: 5 + stomp * 34, t });
   bands(['#9db0bd', '#a9bbc6', '#b5c5cf', '#c1cfd7', '#cbd7de'], -5400, 0, -1000, 2100);
   const flare = Math.max(0, 1 - Math.abs(t - T.flare) / .5);
-  kaiju(540, -2213, 2.3, { lit: [1, 1, 1, 1, 1], flare, closed: true, lid: .6 });
+  kaiju(540, -2696, 1.6, { lit: [1, 1, 1, 1, 1], flare, closed: true, lid: .6 });
   for (let k = 0; k < 4; k++) { const y = -3880 + k * 200, dx = (t * 60 * (k % 2 ? 1 : -1)) % 400; fillOnly(spline([[-600 + dx, y], [400 + dx, y - 50], [1600 + dx, y + 20], [1600 + dx, y + 160], [-600 + dx, y + 140]]), C.fog, { boil: .6 }); }
   tower([[-200, 0], [440, 0], [380, -3500], [40, -3500]], 4, 26, C.bld, 1);
   tower([[600, 0], [1290, 0], [1000, -3000], [700, -3000]], 4, 22, C.bld2, -1);
@@ -493,8 +493,8 @@ SH.home = (t) => {
   const u = eio(seg(t, T.pull[0], T.pull[1]));
   // phone screen in world space: centre (230, 1150), 150×267 (9:16)
   const PH = { x: 230, y: 1150, w: 150, h: 267 };
-  const z0 = W / PH.w, z = Math.exp(lerp(Math.log(z0), 0, u));
-  const cx = lerp(PH.x, 540, u), cy = lerp(PH.y, 960, u);
+  const z0 = W / PH.w, z = Math.exp(lerp(Math.log(z0), Math.log(1.15), u));
+  const cx = lerp(PH.x, 540, u), cy = lerp(PH.y, 900, u);
   const ripple = Math.max(0, 1 - Math.abs(t - (T.ripple + .4)) / .6), tailRumble = Math.sin(seg(t, T.tail[0], T.tail[1]) * Math.PI) * .6;
   cam(cx, cy, z, { sh: 2 + ripple * 6, t });
   const camM = getM();
@@ -564,6 +564,7 @@ function events() {
   const ev = [], add = (type, t, o = {}) => ev.push({ type, t: +t.toFixed(3), ...o });
   for (const [id, t0] of Object.entries(VO)) add('vo', t0, { id });
   for (const c of CUES) add('cue', c.t0, c);
+  for (const s of SUBS) add('sub', s.t0, { t1: s.t1, text: s.text.join('\n') });
   add('amb', 0, { w: 'room', d: 1.85 }); add('amb', 1.85, { w: 'sea', d: 4.15 }); add('amb', 6.0, { w: 'city', d: 10.5 }); add('amb', 16.5, { w: 'wind', d: 4.0 }); add('amb', 20.5, { w: 'room', d: DUR - 20.5 });
   add('quake', 0, { d: 1.8 }); [0.3, 0.8, 1.3].forEach(x => add('glassRattle', x));
   add('waves', 1.6, { d: 4.4 });   // J-cut: the sea arrives a beat before the crash zoom lands
