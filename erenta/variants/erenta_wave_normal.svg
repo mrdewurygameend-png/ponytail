@@ -14,12 +14,6 @@
   <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
   <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
 
-  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#1b1f4a"/><stop offset=".6" stop-color="#3a2a6b"/><stop offset="1" stop-color="#20183a"/>
-  </linearGradient>
-  <radialGradient id="planet" cx=".35" cy=".35" r=".7">
-    <stop offset="0" stop-color="#ffb37a"/><stop offset=".7" stop-color="#e2557a"/><stop offset="1" stop-color="#7a2a6a"/>
-  </radialGradient>
   <linearGradient id="hoodie" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0" stop-color="#3a3f52"/><stop offset=".45" stop-color="#23252f"/><stop offset="1" stop-color="#141519"/>
   </linearGradient>
@@ -35,7 +29,7 @@
   <circle id="handL" cx="278" cy="1452" r="44"/>
   <circle id="handR" cx="918" cy="712" r="44"/>
 <!--/pose-->
-  <path id="body" d="M335,905 C300,960 272,1110 285,1450 L795,1450 C808,1110 780,960 745,905 C690,862 390,862 335,905Z"/>
+  <path id="body" d="M335,905 C300,960 300,1110 322,1450 L758,1450 C780,1110 780,960 745,905 C690,862 390,862 335,905Z"/>
   <path id="hem" d="M322,1420 L758,1420 L760,1478 L320,1478Z"/>
   <path id="pocket" d="M415,1245 L665,1245 L705,1405 L375,1405Z"/>
   <path id="legL" d="M362,1478 L522,1478 L512,1765 L392,1765Z"/>
@@ -47,9 +41,8 @@
   <path id="hair" d="M372,610 C352,470 445,415 540,415 C645,415 728,470 708,610 C688,545 655,568 628,515 C606,572 566,566 545,515 C522,572 478,566 462,518 C438,575 400,562 372,610Z"/>
   <path id="hoodRimOuter" d="M330,760 C300,520 420,400 540,400 C660,400 780,520 750,760 C770,860 690,905 540,905 C390,905 310,860 330,760Z"/>
   <path id="hoodRim" d="M330,760 C300,520 420,400 540,400 C660,400 780,520 750,760 C770,860 690,905 540,905 C390,905 310,860 330,760Z M368,640 A172,192 0 1,0 712,640 A172,192 0 1,0 368,640Z"/>
-  <ellipse id="earL" cx="372" cy="668" rx="20" ry="32"/>
-  <ellipse id="earR" cx="708" cy="668" rx="20" ry="32"/>
   <clipPath id="clipBody"><use href="#body"/><use href="#armL"/><use href="#armR"/></clipPath>
+  <mask id="noBody"><rect width="1080" height="1920" fill="#fff"/><use href="#body" fill="#000"/></mask>
   <clipPath id="clipHood"><use href="#hoodBack"/></clipPath>
   <clipPath id="clipAll"><use href="#hoodBack"/><use href="#body"/><use href="#armL"/><use href="#armR"/><use href="#legL"/><use href="#legR"/><use href="#shoeL"/><use href="#shoeR"/><use href="#handL"/><use href="#handR"/></clipPath>
   <clipPath id="clipFace"><use href="#face"/></clipPath>
@@ -92,7 +85,6 @@
   <use href="#hair" fill="#1e1a24"/>
   <path d="M430,470 C470,445 520,440 560,445" stroke="#6b6380" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>
   <use href="#hoodRim" fill="#1d1f27" fill-rule="evenodd"/>
-  <use href="#earL" fill="#f6c49e"/><use href="#earR" fill="#e3a582"/>
   <path d="M318,760 C300,560 390,410 520,385" stroke="#6ef0ff" stroke-width="22" fill="none" opacity=".25" filter="url(#soft)" clip-path="url(#clipHood)"/>
 
   <!-- face details -->
@@ -118,10 +110,9 @@
 <!-- ===== PENCIL OUTLINES (two sketchy passes) ===== -->
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
   <g stroke="#1b1b1f" stroke-width="5.5" filter="url(#pencil)">
-    <use href="#hoodBack"/><use href="#legL"/><use href="#legR"/><use href="#shoeL"/><use href="#shoeR"/>
+    <use href="#hoodBack" mask="url(#noBody)"/><use href="#legL"/><use href="#legR"/><use href="#shoeL"/><use href="#shoeR"/>
     <use href="#armL"/><use href="#armR"/><use href="#body"/><use href="#pocket"/><use href="#hem"/>
-    <use href="#face"/><use href="#hair"/><use href="#hoodRimOuter"/><use href="#earL"/><use href="#earR"/>
-    <path d="M540,1478 L540,1560"/>
+    <use href="#face"/><use href="#hair"/><use href="#hoodRimOuter"/>
     <path d="M540,690 Q532,718 548,725"/>
   </g>
   <g stroke="#3a3a44" stroke-width="2.2" opacity=".65" filter="url(#pencil2)" transform="translate(2 -1.5)">
