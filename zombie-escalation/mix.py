@@ -35,19 +35,30 @@ def spring_verb(x, mix=.22):
     ir = nz(.9) * env_exp(.9, .18); ir[:int(.02 * SR)] = 0
     return x + np.convolve(x, ir)[:len(x)] * mix * .02
 
-line = [40, 40, 43, 40, 45, 40, 46, 47, 40, 40, 43, 40, 46, 45, 44, 43, 40, 40, 43, 47]     # E minor, chromatic turn
+line = [40, 40, 43, 40, 45, 40, 46, 47, 40, 40, 43, 40, 46, 45, 44, 43, 40, 40, 43, 47] * 3   # E minor, chromatic turn
 for k, m in enumerate(line):
     if k * B / 2 < DUR: add(mus, bass(m, B / 2), k * B / 2, .55)
 for k in range(int(DUR / (B / 4)) + 1):
     add(mus, arp([64, 67, 71, 76][k % 4] + (1 if k >= 16 else 0), B / 4), k * B / 4, .09, .35)
     add(mus, hat(.8 if k % 2 else .45), k * B / 4, .25, -.25)
-for k in range(6):
+for k in range(int(DUR / B) + 1):
     add(mus, kick(), k * B, .8)
     if k % 2: add(mus, snare(), k * B, .45, .1)
 add(mus, kick() * 1.2, 0, .9); add(mus, crash(), 0, .35, .2)
 add(mus, bass(28, .5) * 1.3, 0, .6)                                                   # downbeat stab
-lead = spring_verb(theremin([(0, 76), (.4, 77), (.6, 76), (.8, 78), (1.2, 79), (1.4, 82), (1.6, 83)]))
+lead = spring_verb(theremin([(0, 76), (.4, 77), (.6, 76), (.8, 78), (1.2, 79), (1.4, 82), (1.6, 83), (5.2, 76), (5.4, 79), (5.6, 83), (5.8, 88)]))
 add(mus, lead * np.minimum(1, np.arange(N) / SR / .05), 0, .16, -.15)
+
+# silence is the punchline: hard cut (tails included) on the sparkle, back in on the lunge with a hit
+EVT = {e['type']: e for e in E['ev']}
+off, on = EVT['musicOff']['t'], EVT['musicOn']['t']
+tt_ = np.arange(N) / SR; gate = np.where((tt_ >= off) & (tt_ < on), 0., 1.)
+mus *= gate[:, None]
+add(mus, kick() * 1.2, on, .9); add(mus, crash(), on, .4, .2); add(mus, bass(28, .5) * 1.3, on, .6)
+def choir(d):   # E-major "aah" for the crate reveal: stacked sines through a vowel formant, slow swell
+    tt = t_(d); x = sum(np.sin(2 * np.pi * mf(m) * tt * (1 + .004 * np.sin(2 * np.pi * 5 * tt))) for m in [64, 68, 71, 76])
+    x = bp(x, 500, 1400) + .4 * x
+    return norm(x) * np.sin(np.pi * np.minimum(tt / d, 1)) ** .7
 
 # ——— foley ———
 def shuffle(): d = .16; return norm(lp(nz(d), 900) * np.sin(np.pi * t_(d) / d) ** 2)
@@ -59,6 +70,18 @@ def groan(n):
 def plip():
     d = .1; tt = t_(d); f = 900 * (2600 / 900) ** np.minimum(1, tt / .05)
     return norm(np.sin(2 * np.pi * np.cumsum(f) / SR) * env_exp(d, .02))
+def ping():      # bright bell + shimmer for the sparkle in the eyes
+    d = .9; tt = t_(d); x = sum(np.sin(2 * np.pi * f * tt) * env_exp(d, .35 / k) / k for k, f in enumerate([2637, 5274, 7040, 3951], 1))
+    return norm(x + bp(nz(d), 6000, 12000) * env_exp(d, .05) * .3)
+def tink(): d = .25; tt = t_(d); return norm(np.sin(2 * np.pi * 4186 * tt) * env_exp(d, .06) + np.sin(2 * np.pi * 6272 * tt) * env_exp(d, .03) * .5)
+def screech(d):  # rubber squeal: wobbling ~2.3 kHz tone with harmonics over scraping noise
+    tt = t_(d); f = 2300 + 250 * np.sin(2 * np.pi * 23 * tt) + 120 * np.sin(2 * np.pi * 7 * tt) - 500 * tt / d
+    ph = np.cumsum(f) / SR; x = np.sin(2 * np.pi * ph) + .45 * np.sin(4 * np.pi * ph) + .2 * np.sin(6 * np.pi * ph)
+    x = x + bp(nz(d), 1500, 6000) * .6
+    return norm(np.tanh(1.5 * x) * np.minimum(1, tt / .01) * np.minimum(1, (d - tt) / .12))
+def dustpuff(): d = .8; return norm(lp(nz(d), 700) * env_exp(d, .25))
+def whoosh_(d=.4): tt = t_(d); return norm(bp(nz(d), 500, 3500) * np.sin(np.pi * tt / d) ** 2)
+def creak(): d = .25; tt = t_(d); return norm(bp(np.sign(np.sin(2 * np.pi * np.cumsum(90 + 60 * tt / d) / SR)), 300, 2000) * np.sin(np.pi * tt / d))
 def rattle(): d = .03; return norm(bp(nz(d), 4000, 9000) * env_exp(d, .004))
 for e in E['ev']:
     t = e['t']
@@ -69,6 +92,15 @@ for e in E['ev']:
     elif e['type'] == 'groan': add(fol, groan(e['n']), t, .2, -.45 - .15 * e['n'])
     elif e['type'] == 'giant': add(fol, thump(1, 42), t, .32, -.3)                     # barely there: sub only
     elif e['type'] == 'plip': add(fol, plip(), t, .07, -.2)
+    elif e['type'] == 'ping': add(fol, ping(), t, .55, .1)
+    elif e['type'] == 'glint': add(fol, tink(), t, .14, (t * 7 % 2) - 1)
+    elif e['type'] == 'choir': add(fol, choir(e['d']), t, .22)
+    elif e['type'] == 'screech': add(fol, screech(e['d']), t, .24, .15)
+    elif e['type'] == 'dust': add(fol, dustpuff(), t, .35, -.1)
+    elif e['type'] == 'stop': add(fol, thump(.7, 90), t, .3)
+    elif e['type'] == 'crouch': add(fol, creak(), t, .15, .1)
+    elif e['type'] == 'lunge': add(fol, whoosh_(.45), t, .5, .3)
+    elif e['type'] == 'cut': add(fol, whoosh_(.12), t - .06, .12)
 amb_bed = lp(np.cumsum(nz(DUR + .01))[:N], 400); amb_bed = norm(hp(amb_bed, 40)) * .05
 add(amb, amb_bed, 0, 1)
 
@@ -87,9 +119,14 @@ s = np.tanh(norm(hp(s, 150)) * 2.2); s = compress(s * .8)
 s = s * np.minimum(1, np.arange(L) / SR / .01)
 scream_t = next(e['t'] for e in E['ev'] if e['type'] == 'scream')
 add(vox, s, scream_t + .02, 1.1, .05)
+# second scream across the head-on shot, cut dead by the ping
+c = load('scream_a_up9'); t2 = EVT['scream2']['t']; c = c[:int((EVT['ping']['t'] - t2) * SR)]
+c = c * (1 - .25 * (np.sin(2 * np.pi * 10 * np.arange(len(c)) / SR) * .5 + .5))
+c = compress(np.tanh(norm(hp(c, 150)) * 2.2) * .8); c[-int(.008 * SR):] *= np.linspace(1, 0, int(.008 * SR))
+add(vox, c, t2, 1.0, 0)
 
 # duck music ~4 dB under the scream
-env = np.zeros(N); env[int(scream_t * SR):int(scream_t * SR) + L] = 1
+env = np.zeros(N); env[int(scream_t * SR):int(scream_t * SR) + L] = 1; env[int(t2 * SR):int(t2 * SR) + len(c)] = 1
 mus *= (1 - .37 * lp(env, 8))[:, None]
 mix = mus * .45 + fol * 1.3 + vox + amb
 mix = np.stack([limit(mix[:, 0]), limit(mix[:, 1])], 1)

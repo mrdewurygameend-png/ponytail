@@ -7,10 +7,12 @@ export LIB
 [ -f "$LIB/core/render/video.mjs" ] || { echo "set LIB to the library folder"; exit 1; }
 cd "$LIB"
 node core/render/events.mjs "$HERE" --size 1080x1920
-[ -f "$HERE/voices/scream_up12.wav" ] || {
+[ -f "$HERE/voices/scream_a_up9.wav" ] || {
   .venv/bin/python core/tts/tts.py "$HERE/lines.json" "$HERE/voices"
   for st in 9 12; do r=$(python3 -c "print(2**($st/12))")
-    ffmpeg -v error -y -i "$HERE/voices/scream_c.wav" -af "asetrate=24000*$r,aresample=48000,atempo=1/$r" "$HERE/voices/scream_up$st.wav"; done; }
+    ffmpeg -v error -y -i "$HERE/voices/scream_c.wav" -af "asetrate=24000*$r,aresample=48000,atempo=1/$r" "$HERE/voices/scream_up$st.wav"; done
+  r=$(python3 -c "print(2**(9/12))")
+  ffmpeg -v error -y -i "$HERE/voices/scream_a.wav" -af "asetrate=24000*$r,aresample=48000,atempo=1/$r" "$HERE/voices/scream_a_up9.wav"; }
 node core/render/video.mjs "$HERE" --fps 24 --size 1080x1920 --out "$HERE/out/video.mp4"
 .venv/bin/python "$HERE/mix.py"
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/zombie-escalation.mp4" 24 0

@@ -1,7 +1,7 @@
 # Zombie Escalation — Treatment (Scene 1)
 
-Style: Sci-Fi Sitcom Toon · 1080×1920 (9:16) · 24 fps · 2.0 s · no dialogue (screams + SFX only, no subtitles).
-This delivery covers Scene 1 only (the user's brief); later scenes extend the same project.
+Style: Sci-Fi Sitcom Toon · 1080×1920 (9:16) · 24 fps · 6.0 s (Scenes 1–2) · no dialogue (screams + SFX only, no subtitles).
+Scenes arrive one by one from the user; each extends the same project and the same film file.
 
 ## Three candidate structures (for the whole film; Scene 1 is the hook of each)
 1. **Escalation ladder** — each scene the chasing threat gets bigger (horde → giant → something absurd), the hero's fix gets more sci-fi and more petty. Scene 1 plants the giant.
@@ -52,3 +52,31 @@ Hero: orange #ff8a1f, helmet glass pale cyan #cfeff2 (no glow: glow is reserved 
 
 ## Titles / subtitles
 None in Scene 1 (no dialogue). Title card comes later.
+
+---
+
+# Scene 2 — เจอทางรอด (2.0–6.0 s)
+
+Turn: the hero spots a crate of baseball bats; terror flips to greed. Native move: **silence is the punchline** — the music hard-cuts on the "ping" and only comes back on the lunge.
+
+## Shot list
+| # | Time | Framing | Move | Why |
+|---|---|---|---|---|
+| 2A | 2.0–3.2 | Medium, head-on (hero runs at camera) | dolly back with him; rush-in 1.00→1.14 on the sparkle | see his face change; the turn of the film lives on the face |
+| 2B | 3.2–4.0 | Insert, crate of bats | slow push-in 1.00→1.18 (he is still running at it) | the absurd object, glinting, with flat "heavenly" rays |
+| 2C | 4.0–6.0 | Medium wide, side (Scene 1 grammar) | camera decelerates with his brake, then follows the lunge | squash & stretch reads best in profile; the horde re-enters to keep the threat |
+
+## Beat sheet
+- 2.0 hard cut, scream continues; 2.42–2.62 head turns to screen-right.
+- 2.8 eyes become stars (back-ease pop), "ping!" burst lines, music cut dead (tails too).
+- 3.2 cut to the crate: glints pop on the 12 fps grid, soft E-major "aah", tinks.
+- 4.0 cut: heels dig in, decaying squash (22 %), dust puffs each drawing, skid marks, screech 0.7 s.
+- 4.7 stop thump → stand → 4.85–5.1 crouch (anticipation) → 5.2 lunge, stretch 1.22×, music back on a hit.
+- 6.0 mid-dive into the crate (Scene 3 picks up).
+
+## Sound design
+| Section | Ambience | Foley | Music |
+|---|---|---|---|
+| 2A | wind | steps, scream cut by the ping | chase cue until 2.8, then silence |
+| 2B | wind | quieter steps, glint tinks | E-major "aah" pad only |
+| 2C | wind | screech, dust puff, skid, stop thump, crouch creak, lunge whoosh, zombie groans | silence → hit + chase cue at 5.2 |
