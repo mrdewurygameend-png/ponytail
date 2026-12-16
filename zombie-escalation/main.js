@@ -3,7 +3,7 @@ import { clamp, lerp, seg, ss, eo, ei, eio, back, hash, TAU } from '/core/lib.js
 import { W, H, INK, g, init, frame, push, pop, translate, rotate, scale, shape, fillOnly, stroke, ell, arc, spline, rr, rect, noodle, dot, bands, text } from './toon.js';
 import { eye, mouth, hand, sweat } from './parts.js';
 
-const DUR = 6.0, SPEED = 1150;           // world px/s the hero runs (and the camera tracks)
+const DUR = 14.0, SPEED = 1150;           // world px/s the hero runs (and the camera tracks)
 const C = {
   sky: ['#3b1f4a', '#5a2a5e', '#8e3b6e', '#c25a6a', '#f0955a'], sun: '#ffd08a',
   roofs: '#4a2a52', win: '#ffd86b', fence: '#7d5670', walk: '#8a6a7a', road: '#5a4058', roadS: '#4a3448', lane: '#d9b8a0',
@@ -46,20 +46,20 @@ function roofs(scroll) {
 }
 function fence(scroll) {
   const par = .7, x0 = -scroll * par, period = 70, k0 = Math.floor(-x0 / period) - 1;
-  shape(rect(-50, 1300, W + 100, 120), { fill: C.walk, lw: 5, boil: .5 });
-  for (let k = k0; k < k0 + 18; k++) {
+  shape(rect(-400, 1300, W + 800, 120), { fill: C.walk, lw: 5, boil: .5 });
+  for (let k = k0 - 6; k < k0 + 26; k++) {
     const x = x0 + k * period;
     if (hash(k * 3.3) < .12) continue;                      // a broken plank
     const lean = (hash(k) - .5) * .12;
     shape([[x, 1300], [x + 8 + lean * 200, 1170], [x + 22 + lean * 200, 1150], [x + 36 + lean * 200, 1170], [x + 44, 1300]], { fill: C.fence, lw: 5, boil: .6 });
   }
-  stroke([[-50, 1215], [W + 50, 1215]], 5);
+  stroke([[-400, 1215], [W + 400, 1215]], 5);
 }
 function road(scroll) {
-  shape(rect(-50, 1410, W + 100, 560), { fill: C.road, lw: 6, boil: .4 });
-  fillOnly(rect(-50, 1410, W + 100, 34), C.roadS, { boil: .3 });
+  shape(rect(-400, 1410, W + 800, 1300), { fill: C.road, lw: 6, boil: .4 });
+  fillOnly(rect(-400, 1410, W + 800, 34), C.roadS, { boil: .3 });
   const x0 = -scroll, period = 300, k0 = Math.floor(-x0 / period) - 1;
-  for (let k = k0; k < k0 + 6; k++) shape(rr(x0 + k * period, 1770, 170, 26, 8), { fill: C.lane, lw: 5, boil: .5 });
+  for (let k = k0 - 2; k < k0 + 7; k++) shape(rr(x0 + k * period, 1770, 170, 26, 8), { fill: C.lane, lw: 5, boil: .5 });
   for (let k = k0 * 3; k < k0 * 3 + 16; k++) dot(x0 + k * 100 + hash(k) * 80, 1480 + hash(k + 2) * 400, 3 + hash(k + 4) * 3, C.roadS);
 }
 
@@ -134,7 +134,8 @@ function sparkEye(cx, cy, rx, ry, t, k, pop_) {
 function hero(x, y, s, t, P = RUN) {
   const tc = tw(t), panic = P.panic * (1 + (t > GLANCE[0] && t < GLANCE[1] ? .6 : 0));
   const jx = jit(t, 1, 4 * panic), jy = jit(t, 2, 3 * panic), bob = P.legs === 'smear' ? Math.abs(Math.sin(tc * 30)) * 10 : 0;
-  push(); translate(x + jx, y + jy); scale(s);
+  const skin = P.skin || C.skin, skinS = P.skinS || C.skinS;
+  push(); translate(x + jx, y + jy); scale(s); if (P.flip < 0) scale(-1, 1);
   fillOnly(ell(-10, 0, 150, 24, 24), C.shadow, { boil: .3, alpha: .75 });
   scale(P.sx, P.sy);
   if (P.legs === 'smear') {   // smear wheel: legs spun into a blur, spokes and two shoes jump angle every drawing
@@ -161,8 +162,8 @@ function hero(x, y, s, t, P = RUN) {
   fillOnly(rect(-12, -82, 24, 154), C.tape, { boil: .3 }); stroke([[-12, -80], [-12, 70]], 4); stroke([[12, -80], [12, 70]], 4);
   pop();
   const fl = Math.sin(tc * 26) * (1 - P.armFwd), A = P.armFwd;
-  const fh = [lerp(-150 + fl * 40, 175, A), lerp(-250 - fl * 70, -215, A)];
-  shape(noodle([-10, -170], fh, lerp(30, -10, A), 40, 32), { fill: C.suitS, lw: 7 }); hand(fh[0], fh[1], lerp(3.6 + fl * .4, -.1, A), 22, C.skinS);
+  const fh = P.fh || [lerp(-150 + fl * 40, 175, A), lerp(-250 - fl * 70, -215, A)];
+  shape(noodle([-10, -170], fh, lerp(30, -10, A), 40, 32), { fill: C.suitS, lw: 7 }); hand(fh[0], fh[1], P.fh ? (P.bat ?? 0) : lerp(3.6 + fl * .4, -.1, A), 22, skinS);
   const torso = spline([[-85, 20], [-95, -60], [-70, -170], [-20, -225], [45, -215], [80, -140], [92, -40], [70, 25]]);
   shape(torso, { fill: C.suit, lw: 7, shade: () => {
     fillOnly(spline([[-100, 30], [-110, -80], [-80, -200], [-40, -230], [-55, -120], [-50, 30]]), C.suitS, { boil: .4 });
@@ -170,18 +171,19 @@ function hero(x, y, s, t, P = RUN) {
   } });
   stroke([[25, -205], [35, -20]], 5);
   shape(rr(-10, -50, 46, 30, 6), { fill: '#e8e0d0', lw: 5 });
-  const nh = [lerp(-120 - fl * 50, 200, A), lerp(-150 + fl * 60, -160, A)];
-  shape(noodle([10, -175], nh, lerp(-26, 10, A), 44, 34), { fill: C.suit, lw: 7 }); hand(nh[0], nh[1], lerp(3.2 - fl * .5, .1, A), 24, C.skin);
+  const nh = P.nh || [lerp(-120 - fl * 50, 200, A), lerp(-150 + fl * 60, -160, A)];
+  shape(noodle([10, -175], nh, lerp(-26, 10, A), 44, 34), { fill: C.suit, lw: 7 }); if (P.bat != null) bat(nh[0], nh[1], P.bat, P.batBlur || 0);
+  hand(nh[0], nh[1], P.nh ? (P.bat ?? 0) : lerp(3.2 - fl * .5, .1, A), 24, skin);
   push(); translate(10, -250); rotate(P.head);
   shape(rr(-70, -20, 140, 36, 14), { fill: '#9aa4ad', lw: 7 });
   const look = P.look || (t > GLANCE[0] && t < GLANCE[1] ? [-1, -.1] : [.55, -.05]);
   push(); translate(0, -95);
-  shape(ell(0, 0, 88, 84, 40), { fill: C.skin, lw: 7, shade: () => fillOnly(ell(-55, 20, 50, 80, 24), C.skinS, { boil: .4 }) });
+  shape(ell(0, 0, 88, 84, 40), { fill: skin, lw: 7, shade: () => fillOnly(ell(-55, 20, 50, 80, 24), skinS, { boil: .4 }) });
   const big = panic > 1 ? 1.12 : 1;
   if (P.sparkle > 0) { sparkEye(18, -18, 36, 44, t, 0, P.sparkle); sparkEye(64, -14, 30, 40, t, 1, P.sparkle); }
   else {
-    eye(18, -18, 34 * big, 42 * big, { look, pupil: panic > 1 ? 3 : 4, jitter: jit(t, 3, 2.5 * panic), lower: .05 });
-    eye(64, -14, 28 * big, 38 * big, { look, pupil: panic > 1 ? 3 : 4, jitter: jit(t, 4, 2.5 * panic), lower: .05 });
+    eye(18, -18, 34 * big, 42 * big, { look, pupil: P.pupil || (panic > 1 ? 3 : 4), jitter: jit(t, 3, 2.5 * panic), lower: .05, lid: P.lid || 0, skin });
+    eye(64, -14, 28 * big, 38 * big, { look, pupil: P.pupil || (panic > 1 ? 3 : 4), jitter: jit(t, 4, 2.5 * panic), lower: .05, lid: P.lid || 0, skin });
   }
   const br = P.sparkle > 0 ? 18 : 0;                                       // brows lift into delight
   stroke([[-6, -62 - br], [32, -80 - br * .5]], 9);
@@ -191,6 +193,15 @@ function hero(x, y, s, t, P = RUN) {
   if (P.panic > 0) for (const [sx, sy, a] of [[-70, -70, -.6], [110, -60, .5], [118, 10, .1]]) stroke([[sx, sy], [sx + Math.cos(a) * 22, sy + Math.sin(a) * 22]], 5, { boil: 1.5 });
   helmet(t);
   pop(); pop(); pop();
+  pop();
+}
+// baseball bat held at the hand; a = direction in torso space (0 = forward); blur fans ghost copies behind a swing
+function bat(hx, hy, a, blur) {
+  push(); translate(hx, hy); rotate(a);
+  for (let i = 3; i >= 1; i--) if (blur > 0) { push(); rotate(-blur * i * .28); shape(spline([[-30, -11], [120, -13], [300, -24], [330, 0], [300, 24], [120, 13], [-30, 11]]), { fill: C.bat, line: null, alpha: .18 * (4 - i) }); pop(); }
+  shape(spline([[-30, -11], [120, -13], [300, -24], [330, 0], [300, 24], [120, 13], [-30, 11]]), { fill: C.bat, lw: 7,
+    shade: () => fillOnly(rect(-40, 4, 400, 30), C.batD, { boil: .3 }) });
+  stroke([[-6, -12], [-6, 12]], 5); stroke([[10, -12], [10, 12]], 5);
   pop();
 }
 function helmet(t) {   // bubble helmet over the head: pale glass, highlight arc, antenna with a bulb
@@ -439,6 +450,94 @@ function shotC(t) {
   pop();
 }
 
+// ——— Scene 3: rule of three, #1 the bat (6.0–14.0 s) ———
+const S3 = 6.0, TURN3 = 6.45, HIT1 = 7.45, SPIN0 = 8.0, SPIN1 = 8.5, HIT2 = 8.6, SMUG = 9.2, ZOOM0 = 10.0, ZOOM1 = 11.2, CLOSE = 11.8, RETREAT = 12.6;
+const HOLD = 2 / 24;                                                        // hit-stop on each impact
+const ht = t => t - Math.min(Math.max(t - HIT1, 0), HOLD) - Math.min(Math.max(t - HIT2, 0), HOLD);
+const BASE = { legs: 'legs', lean: .05, sx: 1, sy: 1, hip: 200, f1: [60, 0], f2: [-70, 0], nh: [60, -180], fh: [40, -190], bat: -1.2, head: -.1, panic: 0, sparkle: 0,
+  mo: { o: .1, w: 1, sm: .5, skew: .2 }, pupil: 4, lid: 0, look: [.6, 0], armFwd: 0 };
+const K3 = (o) => ({ ...BASE, ...o, mo: { ...BASE.mo, ...(o.mo || {}) } });
+const CONTACT = K3({ lean: .35, hip: 190, sx: 1.1, sy: .95, f1: [100, 0], f2: [-80, 0], nh: [170, -190], fh: [150, -185], bat: .15, head: -.3, mo: { o: .5, w: 1.1, sm: .3, skew: 0 } });
+const SHOULDER = K3({ lean: -.05, nh: [50, -215], fh: [30, -210], bat: -2.3, head: .05, mo: { o: 0, w: .9, sm: .7, skew: .6 }, lid: .45, look: [.4, 0] });
+const KEYS3 = [
+  [6.00, K3({ lean: .5, hip: 150, f1: [70, 0], f2: [-60, 0], nh: [170, -40], fh: [150, -50], bat: -1.57, head: -.4, mo: { o: .6, w: 1.2, sm: .9, skew: 0 } })],
+  [6.40, K3({ lean: .1, nh: [70, -260], fh: [50, -250], bat: -1.57, head: -.2, mo: { o: .6, w: 1.2, sm: .9, skew: 0 } })],
+  [6.50, K3({})], [6.85, K3({})],
+  [7.25, K3({ lean: -.2, hip: 185, sx: 1.05, sy: .92, f1: [95, 0], f2: [-95, 0], nh: [-60, -300], fh: [-40, -290], bat: -2.5, head: -.05, mo: { o: .1, w: .8, sm: -.2, skew: 0 } })],
+  [7.42, CONTACT],
+  [7.75, K3({ lean: .2, nh: [80, -280], fh: [60, -270], bat: -2.9, mo: { o: .3, w: 1, sm: .6, skew: 0 } })],
+  [SPIN0, K3({ lean: .25, nh: [150, -200], fh: [130, -195], bat: 0, mo: { o: .5, w: 1.1, sm: .6, skew: 0 } })],
+  [SPIN1, K3({ lean: .25, nh: [150, -200], fh: [130, -195], bat: 0, mo: { o: .5, w: 1.1, sm: .6, skew: 0 } })],
+  [8.57, CONTACT],
+  [8.9, K3({ lean: .2, nh: [80, -280], fh: [60, -270], bat: -2.9, mo: { o: .3, w: 1, sm: .6, skew: 0 } })],
+  [SMUG, SHOULDER], [11.9, SHOULDER],
+  [12.3, K3({ ...SHOULDER, mo: { o: .06, w: .7, sm: -.15, skew: .6 }, lid: 0, pupil: 2.5, panic: .5, look: [-.8, 0] })],
+  [RETREAT, K3({ lean: -.35, nh: [130, -250], fh: [110, -240], bat: -1.0, mo: { o: .9, w: 1, sm: -.4, skew: 0 }, pupil: 3, panic: 1, look: [.3, 0] })],
+  [DUR, K3({ lean: -.35, nh: [130, -250], fh: [110, -240], bat: -1.0, mo: { o: .9, w: 1, sm: -.4, skew: 0 }, pupil: 3, panic: 1, look: [.3, 0] })],
+];
+const hexLerp = (a, b, u) => '#' + [1, 3, 5].map(i => Math.round(lerp(parseInt(a.substr(i, 2), 16), parseInt(b.substr(i, 2), 16), u)).toString(16).padStart(2, '0')).join('');
+function pose3(t) {
+  const tc = ht(t);
+  let i = 0; while (i < KEYS3.length - 2 && KEYS3[i + 1][0] <= tc) i++;
+  const [ta, A] = KEYS3[i], [tb, B] = KEYS3[i + 1];
+  const u = seg(tc, ta, tb), P = blend(A, B, tb - ta < .2 ? eo(u) : eio(u));   // fast keys snap out, slow ones ease
+  P.sparkle = tc < TURN3 ? 1 : 0;
+  P.legs = tc >= RETREAT ? 'smear' : 'legs';
+  P.flip = tc < TURN3 ? 1 : tc < SPIN0 ? -1 : tc < SPIN1 ? (Math.floor((tc - SPIN0) * 12) % 2 ? 1 : -1) : tc < RETREAT ? 1 : -1;
+  P.batBlur = (tc > 7.25 && tc < 7.5) || (tc > SPIN0 && tc < 8.62) ? 1 : 0;
+  const pale = eio(seg(tc, 12.0, 12.3));
+  P.skin = hexLerp(C.skin, '#e3ead6', pale); P.skinS = hexLerp(C.skinS, '#b9c7b0', pale);
+  return P;
+}
+const heroX3 = t => t < RETREAT ? 540 : lerp(540, 1010, Math.pow(seg(t, RETREAT, DUR), 1.3));
+function cam3(t) {   // [zoom, centre x, centre y]
+  if (t < ZOOM0) return [1.5, 540, 1330];
+  if (t < CLOSE) { const u = eio(seg(t, ZOOM0, ZOOM1)); return [lerp(1.5, .7, u), 540, lerp(1330, 1350, u)]; }
+  if (t < RETREAT) return [lerp(3.1, 3.3, seg(t, CLOSE, RETREAT)), 600, 1075];          // reaction close-up
+  return [.7, lerp(560, 640, seg(t, RETREAT, DUR)), 1350];
+}
+const HORDE = [[-200, 1560, .85, -1], [-80, 1620, .9, -1], [-150, 1740, 1.0, -1], [20, 1800, 1.05, -1], [-30, 1470, .78, -1], [-350, 1480, .8, -1], [-300, 1500, .82, -1]];
+function zombieAt(x, y, s, t, pal, ph, reach, mirror, rot = 0, sq = 1) {
+  push(); translate(x, y - 200 * s); rotate(rot); if (mirror) scale(-1, 1); scale(sq, 1 / sq); translate(-x, -(y - 200 * s));
+  zombie(x, y, s, t, pal, ph, reach); pop();
+}
+function powBurst(x, y, age) {
+  if (age < 0 || age > .25) return;
+  const r = 130 * eo(age / .1), p = [];
+  for (let j = 0; j < 16; j++) { const a = j / 16 * TAU + .2, q = j % 2 ? r * .5 : r * (1 + hash(j) * .3); p.push([x + Math.cos(a) * q, y + Math.sin(a) * q]); }
+  shape(p, { fill: '#fff3b0', lw: 8 });
+  shape(ell(x, y, r * .35, r * .35, 20), { fill: C.star, lw: 6 });
+}
+function scene3(t) {
+  const [z, cx, cy] = cam3(t), sh = (Math.max(0, 1 - Math.abs(t - HIT1 - .04) / .2) + Math.max(0, 1 - Math.abs(t - HIT2 - .04) / .2)) * 14;
+  push(); translate(540 + jit(t, 9, sh), 960 + jit(t, 10, sh)); scale(z); translate(-cx, -cy);
+  const sb = SPEED * 4 + camC(S3);
+  fillOnly(rect(-800, -1200, 2700, 1210), C.sky[0], { boil: 0 });
+  sky(sb); roofs(sb); fence(sb); road(sb);
+  crate(930, 1570, .75, t, 0);
+  const tc = ht(t), draw = [];
+  // zombie 1 from the left, zombie 2 from the right; each launched off screen by its hit
+  const u1 = t - HIT1 - HOLD;
+  if (u1 < 0) draw.push([1630, () => zombieAt(lerp(-250, 120, eo(seg(tc, 6.3, 7.42))), 1630, .95, t, ZC[0], 0, .8, false)]);
+  else if (u1 < .8) draw.push([1630, () => zombieAt(120 - 2300 * u1, 1630 - 1500 * u1 + 1800 * u1 * u1, .95, t, ZC[0], 0, .8, false, -9 * u1, 1.25)]);
+  const u2 = t - HIT2 - HOLD;
+  if (u2 < 0) draw.push([1630, () => zombieAt(lerp(1350, 960, eo(seg(tc, 7.6, 8.57))), 1630, .98, t, ZC[1], .5, .8, true)]);
+  else if (u2 < .8) draw.push([1630, () => zombieAt(960 + 2300 * u2, 1630 - 1500 * u2 + 1800 * u2 * u2, .98, t, ZC[1], .5, .8, true, 9 * u2, 1.25)]);
+  const hin = eio(seg(t, 9.8, ZOOM1)) * 250 + Math.max(0, t - ZOOM1) * 45;
+  HORDE.forEach(([x, y, s, side], i) => draw.push([y, () => zombieAt(x + (side < 0 ? hin - 250 : 250 - hin), y, s, t, ZC[i % 3], i * .37, .7, side > 0)]));
+  const P = pose3(t), hx = heroX3(t);
+  draw.push([1640, () => hero(hx, 1640, 1.05, t, P)]);
+  draw.sort((a, b) => a[0] - b[0]).forEach(d => d[1]());
+  powBurst(150, 1260, t - HIT1); powBurst(930, 1260, t - HIT2);
+  if (t > SMUG && t < SMUG + .35) {                                         // a smug glint on the bat
+    const r = 50 * Math.sin(Math.PI * seg(t, SMUG, SMUG + .35)), gx = 430, gy = 900, q = [];
+    for (let j = 0; j < 8; j++) { const a = j / 8 * TAU, rr_ = j % 2 ? r * .22 : r; q.push([gx + Math.cos(a) * rr_, gy + Math.sin(a) * rr_]); }
+    shape(q, { fill: C.star, lw: 5 });
+  }
+  if (t > 12.15 && t < RETREAT) { const u = seg(t, 12.15, RETREAT); sweat(hx + 115, 1000 + 90 * ei(u), 3.2); }   // one fat drop slides down the glass
+  pop();
+}
+
 window.DUR = DUR;
 window.TEXTS = () => [];
 const cv = document.getElementById('c');
@@ -449,7 +548,8 @@ window.render = t => {
   if (t < S2) scene1(t);
   else if (t < CUT_B) shotA(t);
   else if (t < CUT_C) shotB(t);
-  else shotC(t);
+  else if (t < S3) shotC(t);
+  else scene3(t);
 };
 // sound / cue events for the mixer (seconds)
 const EV = [{ t: 0, type: 'cue', name: 'chase' }, { t: 0, type: 'scream', d: 1.95 }, { t: GLANCE[0], type: 'glance' },
@@ -463,5 +563,11 @@ for (let k = 0; k < 24; k++) if (k * .25 + .05 < 3.2 || k * .25 + .05 > 4.6) EV.
 for (const tt of [.70, 1.55, 2.6]) EV.push({ t: tt, type: 'giant' });
 for (let i = 2; i < 14; i++) EV.push({ t: tw(i * .15 - .3 + 1 / 12), type: 'plip' });
 for (const tt of [3.29, 3.45, 3.62, 3.79]) EV.push({ t: tt, type: 'glint' });
+EV.push({ t: 6.15, type: 'clack' }, { t: 6.95, type: 'creak' }, { t: 7.3, type: 'swish' }, { t: HIT1, type: 'pok' }, { t: HIT1 + .03, type: 'yelp', n: 0 },
+  { t: HIT1 + HOLD, type: 'fly' }, { t: SPIN0, type: 'spin' }, { t: 8.45, type: 'swish' }, { t: HIT2, type: 'pok' }, { t: HIT2 + .03, type: 'yelp', n: 1 },
+  { t: HIT2 + HOLD, type: 'fly' }, { t: SMUG, type: 'sting' }, { t: ZOOM0, type: 'musicOff' }, { t: 9.8, type: 'horde', d: DUR - 9.8 },
+  { t: CLOSE, type: 'cut' }, { t: 12.35, type: 'gulp' }, { t: 12.5, type: 'eep' }, { t: RETREAT, type: 'cut' }, { t: RETREAT, type: 'musicOn' });
+for (let k = 0; k < 17; k++) EV.push({ t: RETREAT + k * .08, type: 'step', v: .7 + hash(k + 50) * .2 });
+for (const [tt, n] of [[6.5, 1], [7.0, 2], [7.9, 0]]) EV.push({ t: tt, type: 'groan', n });
 window.EV = EV.filter(e => e.t >= 0 && e.t < DUR).sort((a, b) => a.t - b.t);
 window.READY = true;

@@ -1,6 +1,6 @@
 # Zombie Escalation — Treatment (Scene 1)
 
-Style: Sci-Fi Sitcom Toon · 1080×1920 (9:16) · 24 fps · 6.0 s (Scenes 1–2) · no dialogue (screams + SFX only, no subtitles).
+Style: Sci-Fi Sitcom Toon · 1080×1920 (9:16) · 24 fps · 14.0 s (Scenes 1–3) · no dialogue (screams + SFX only, no subtitles).
 Scenes arrive one by one from the user; each extends the same project and the same film file.
 
 ## Three candidate structures (for the whole film; Scene 1 is the hook of each)
@@ -80,3 +80,27 @@ Turn: the hero spots a crate of baseball bats; terror flips to greed. Native mov
 | 2A | wind | steps, scream cut by the ping | chase cue until 2.8, then silence |
 | 2B | wind | quieter steps, glint tinks | E-major "aah" pad only |
 | 2C | wind | screech, dust puff, skid, stop thump, crouch creak, lunge whoosh, zombie groans | silence → hit + chase cue at 5.2 |
+
+---
+
+# Scene 3 — กฎเลข 3, ครั้งที่ 1: ไม้เบสบอล (6.0–14.0 s)
+
+Native move: **rule of three** (#1 of 3) plus **silence is the punchline** on the reveal.
+
+## Shot list
+| # | Time | Framing | Move | Why |
+|---|---|---|---|---|
+| 3A | 6.0–10.0 | Medium, side | static, 2-frame hit-stop + shake on each impact | the swings must read clearly: anticipation → hit → follow-through |
+| 3B | 10.0–11.8 | Medium → wide | zoom out 1.5→0.7 (eased), then hold | the reveal: 7 more zombies closing in |
+| 3C | 11.8–12.6 | Reaction close-up on the face | slow push 3.1→3.3 | the smile freezes, the face drains to pale green, one fat sweat drop, gulp |
+| 3D | 12.6–14.0 | Wide | slight track right | backpedals away, smear legs, facing the horde |
+
+## Beats
+6.0 pulls a bat from the crate (stars still in his eyes) · 6.45 turns on zombie #1 · 7.25 wind-up · 7.45 POK, #1 flies off left · 8.0–8.5 spin (facing flips on twos, bat blur) · 8.6 POK, #2 flies off right · 9.2 bat on the shoulder, smug smirk, glint + "ta-da" · 10.0 music cut dead, zoom out, the growl chorus keeps rising to the end · 11.8 close-up: pale · 12.5 "eep" · 12.6 panic cue back (tremolo strings) as he backs off.
+
+## Sound design
+| Section | Ambience | Foley | Music |
+|---|---|---|---|
+| 3A | wind | bat clack, creak, swish-POK ×2, zombie yelps, fly-off whooshes, smug sting | chase cue |
+| 3B–3C | wind | growl chorus rising, gulp | silence |
+| 3D | wind | fast backward steps, growl chorus (loudest), "eep" | hit + chase cue + tremolo strings |
