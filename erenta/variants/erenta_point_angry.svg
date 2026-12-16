@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1920" width="1080" height="1920">
+<title>Erenta — sci-fi sitcom toon (code-drawn)</title>
+<defs>
+  <!-- pencil line: wobble strokes with noise -->
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="11" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="G" yChannelSelector="R"/>
+  </filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="5"/><feColorMatrix type="saturate" values="0"/></filter>
+  <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
+
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1b1f4a"/><stop offset=".6" stop-color="#3a2a6b"/><stop offset="1" stop-color="#20183a"/>
+  </linearGradient>
+  <radialGradient id="planet" cx=".35" cy=".35" r=".7">
+    <stop offset="0" stop-color="#ffb37a"/><stop offset=".7" stop-color="#e2557a"/><stop offset="1" stop-color="#7a2a6a"/>
+  </radialGradient>
+  <linearGradient id="hoodie" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#3a3f52"/><stop offset=".45" stop-color="#23252f"/><stop offset="1" stop-color="#141519"/>
+  </linearGradient>
+  <radialGradient id="skin" cx=".4" cy=".38" r=".75">
+    <stop offset="0" stop-color="#ffe0c4"/><stop offset=".75" stop-color="#f6c49e"/><stop offset="1" stop-color="#e3a582"/>
+  </radialGradient>
+
+  <!-- shared shapes: drawn once as fill, once as pencil line -->
+  <path id="hoodBack" d="M300,700 C290,430 420,330 540,330 C660,330 790,430 780,700 C780,830 700,890 540,890 C380,890 300,830 300,700Z"/>
+  <!--pose-->
+  <path id="armL" d="M335,915 C270,925 200,935 135,940 L140,1020 C215,1020 290,1015 372,1005Z"/>
+  <path id="armR" d="M745,915 C830,975 865,1200 845,1425 L758,1425 C758,1250 738,1100 708,1000Z"/>
+  <circle id="handL" cx="115" cy="980" r="44"/>
+  <circle id="handR" cx="802" cy="1452" r="44"/>
+<!--/pose-->
+  <path id="body" d="M335,905 C300,960 272,1110 285,1450 L795,1450 C808,1110 780,960 745,905 C690,862 390,862 335,905Z"/>
+  <path id="hem" d="M322,1420 L758,1420 L760,1478 L320,1478Z"/>
+  <path id="pocket" d="M415,1245 L665,1245 L705,1405 L375,1405Z"/>
+  <path id="legL" d="M362,1478 L522,1478 L512,1765 L392,1765Z"/>
+  <path id="legR" d="M558,1478 L718,1478 L688,1765 L568,1765Z"/>
+  <path id="shoeL" d="M370,1760 L515,1760 C522,1800 515,1830 490,1832 L345,1832 C330,1832 330,1790 370,1760Z"/>
+  <path id="shoeR" d="M565,1760 L710,1760 C750,1790 750,1832 735,1832 L590,1832 C565,1830 558,1800 565,1760Z"/>
+  <path id="neck" d="M498,800 L582,800 L586,880 L494,880Z"/>
+  <ellipse id="face" cx="540" cy="640" rx="172" ry="192"/>
+  <path id="hair" d="M372,610 C352,470 445,415 540,415 C645,415 728,470 708,610 C688,545 655,568 628,515 C606,572 566,566 545,515 C522,572 478,566 462,518 C438,575 400,562 372,610Z"/>
+  <path id="hoodRimOuter" d="M330,760 C300,520 420,400 540,400 C660,400 780,520 750,760 C770,860 690,905 540,905 C390,905 310,860 330,760Z"/>
+  <path id="hoodRim" d="M330,760 C300,520 420,400 540,400 C660,400 780,520 750,760 C770,860 690,905 540,905 C390,905 310,860 330,760Z M368,640 A172,192 0 1,0 712,640 A172,192 0 1,0 368,640Z"/>
+  <ellipse id="earL" cx="372" cy="668" rx="20" ry="32"/>
+  <ellipse id="earR" cx="708" cy="668" rx="20" ry="32"/>
+  <clipPath id="clipBody"><use href="#body"/><use href="#armL"/><use href="#armR"/></clipPath>
+  <clipPath id="clipHood"><use href="#hoodBack"/></clipPath>
+  <clipPath id="clipAll"><use href="#hoodBack"/><use href="#body"/><use href="#armL"/><use href="#armR"/><use href="#legL"/><use href="#legR"/><use href="#shoeL"/><use href="#shoeR"/><use href="#handL"/><use href="#handR"/></clipPath>
+  <clipPath id="clipFace"><use href="#face"/></clipPath>
+</defs>
+
+<!-- ===== CHARACTER FILLS ===== -->
+<g id="fills">
+  <use href="#hoodBack" fill="#15161c"/>
+  <use href="#legL" fill="#2d3550"/><use href="#legR" fill="#262d45"/>
+  <use href="#shoeL" fill="#f2f2f2"/><use href="#shoeR" fill="#e2e2e8"/>
+  <path d="M345,1820 L492,1820 M590,1820 L737,1820" stroke="#6ef0ff" stroke-width="10"/>
+  <use href="#armL" fill="url(#hoodie)"/><use href="#armR" fill="#17181e"/>
+  <use href="#body" fill="url(#hoodie)"/>
+  <use href="#neck" fill="#e3a582"/>
+  <use href="#pocket" fill="#1d1f27"/>
+  <use href="#hem" fill="#1a1b22"/>
+  <!-- body shading (cel) + cyan rim light from window -->
+  <g clip-path="url(#clipBody)">
+    <path d="M610,880 C700,1000 720,1250 690,1480 L900,1480 L900,880Z" fill="#000" opacity=".35"/>
+    <path d="M300,900 C262,1040 255,1250 262,1440" stroke="#6ef0ff" stroke-width="26" fill="none" opacity=".3" filter="url(#soft)"/>
+    <path d="M400,1405 L690,1405 L700,1430 L390,1430Z" fill="#000" opacity=".3"/>
+  </g>
+  <!-- chest badge (sci-fi emblem) -->
+  <g transform="translate(655 1010)">
+    <circle r="34" fill="#6ef0ff" filter="url(#glow)" opacity=".7"/>
+    <circle r="28" fill="#0e1a2a" stroke="#6ef0ff" stroke-width="5"/>
+    <path d="M10,-13 L-10,-13 L-10,13 L10,13 M-10,0 L6,0" stroke="#6ef0ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- drawstrings -->
+  <path d="M505,880 C500,950 495,1010 492,1080 M578,880 C584,950 588,1000 590,1060" stroke="#d9d9e3" stroke-width="7" fill="none"/>
+  <rect x="484" y="1076" width="16" height="30" rx="5" fill="#6ef0ff"/><rect x="582" y="1056" width="16" height="30" rx="5" fill="#6ef0ff"/>
+
+  <!-- head -->
+  <use href="#face" fill="url(#skin)"/>
+  <g clip-path="url(#clipFace)">
+    <!-- hood casts shadow on face edges, chin shadow on right -->
+    <path d="M360,470 C450,520 630,520 720,470 L720,380 L360,380Z" fill="#7a3f3a" opacity=".3" filter="url(#soft)"/>
+    <path d="M665,520 C715,620 705,770 610,850 L760,850 L760,520Z" fill="#b5705a" opacity=".35" filter="url(#soft)"/>
+  </g>
+  <use href="#hair" fill="#1e1a24"/>
+  <path d="M430,470 C470,445 520,440 560,445" stroke="#6b6380" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>
+  <use href="#hoodRim" fill="#1d1f27" fill-rule="evenodd"/>
+  <use href="#earL" fill="#f6c49e"/><use href="#earR" fill="#e3a582"/>
+  <path d="M318,760 C300,560 390,410 520,385" stroke="#6ef0ff" stroke-width="22" fill="none" opacity=".25" filter="url(#soft)" clip-path="url(#clipHood)"/>
+
+  <!-- face details -->
+  <ellipse cx="420" cy="735" rx="30" ry="16" fill="#ff8fa3" opacity=".45"/>
+  <ellipse cx="660" cy="735" rx="30" ry="16" fill="#ff8fa3" opacity=".4"/>
+  <!-- round black glasses: tinted lenses + reflection -->
+  <circle cx="470" cy="655" r="64" fill="#cfe9ff" opacity=".18"/>
+  <circle cx="610" cy="655" r="64" fill="#cfe9ff" opacity=".18"/>
+  <path d="M432,625 Q448,605 470,602" stroke="#bff7ff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>
+  <path d="M572,625 Q588,605 610,602" stroke="#bff7ff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>
+</g>
+
+<!-- expression: eyes, brows, mouth (swapped by make.js) -->
+<g fill="none" stroke="#1b1b1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil2)">
+<!--expr-->
+<ellipse cx="474" cy="668" rx="21" ry="29" fill="#1a1420" stroke="none"/><circle cx="482" cy="656" r="8" fill="#fff" stroke="none"/><circle cx="467" cy="681" r="3.5" fill="#fff" stroke="none"/>
+<ellipse cx="606" cy="668" rx="21" ry="29" fill="#1a1420" stroke="none"/><circle cx="614" cy="656" r="8" fill="#fff" stroke="none"/><circle cx="599" cy="681" r="3.5" fill="#fff" stroke="none"/>
+<path d="M440,628 L506,650 L506,620 L440,620Z" fill="#ffe0c4" stroke="none"/><path d="M574,650 L640,628 L640,620 L574,620Z" fill="#ffe0c4" stroke="none"/>
+<path d="M432,598 L508,640" stroke-width="10"/><path d="M572,640 L648,598" stroke-width="10"/>
+<path d="M508,772 Q545,762 582,772 L582,795 Q545,788 508,795Z" fill="#fff"/><path d="M508,784 L582,784" stroke-width="4"/>
+<path d="M680,450 Q692,462 680,474 M712,450 Q700,462 712,474 M684,446 Q696,458 708,446 M684,478 Q696,466 708,478" stroke="#ff4d5e" stroke-width="7"/>
+<!--/expr-->
+</g>
+
+<!-- ===== PENCIL OUTLINES (two sketchy passes) ===== -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#1b1b1f" stroke-width="5.5" filter="url(#pencil)">
+    <use href="#hoodBack"/><use href="#legL"/><use href="#legR"/><use href="#shoeL"/><use href="#shoeR"/>
+    <use href="#armL"/><use href="#armR"/><use href="#body"/><use href="#pocket"/><use href="#hem"/>
+    <use href="#face"/><use href="#hair"/><use href="#hoodRimOuter"/><use href="#earL"/><use href="#earR"/>
+    <path d="M540,1478 L540,1560"/>
+    <path d="M540,690 Q532,718 548,725"/>
+  </g>
+  <g stroke="#3a3a44" stroke-width="2.2" opacity=".65" filter="url(#pencil2)" transform="translate(2 -1.5)">
+    <use href="#armL"/><use href="#armR"/><use href="#body"/>
+    <use href="#hoodRimOuter"/><use href="#legL"/><use href="#legR"/>
+    <!-- hatching = pencil shading -->
+    <path d="M700,1000 L730,970 M705,1040 L740,1005 M708,1080 L748,1040 M710,1120 L752,1078 M710,1160 L755,1115 M708,1200 L758,1150"/>
+    <path d="M600,1500 L640,1480 M598,1540 L652,1512 M594,1580 L660,1548"/>
+  </g>
+  <!-- glasses frames: thick black, slightly wobbly -->
+  <g stroke="#0d0d10" stroke-width="15" filter="url(#pencil2)">
+    <circle cx="470" cy="655" r="64"/><circle cx="610" cy="655" r="64"/>
+    <path d="M534,648 Q540,636 546,648" stroke-width="10"/>
+    <path d="M406,648 L384,644 M674,648 L696,644" stroke-width="9"/>
+  </g>
+</g>
+
+<!-- hands on top so sleeve/hem lines don't cross them -->
+<use href="#handL" fill="url(#skin)"/><use href="#handR" fill="#f0b892"/>
+<g fill="none" stroke="#1b1b1f" stroke-width="5.5" filter="url(#pencil)"><use href="#handL"/><use href="#handR"/></g>
+<!-- pose extras: fingers, motion lines -->
+<g fill="none" stroke="#1b1b1f" stroke-width="6" stroke-linecap="round" filter="url(#pencil)">
+<!--fx-->
+<path d="M82,963 L32,960 Q18,976 32,992 L82,994Z" fill="#f6c49e" stroke="none"/><path d="M82,963 L32,960 Q18,976 32,992 L82,994"/>
+<!--/fx-->
+</g>
+
+<!-- paper grain over everything -->
+<g clip-path="url(#clipAll)"><rect width="1080" height="1920" filter="url(#grain)" opacity=".08" style="mix-blend-mode:multiply"/></g>
+
+</svg>
