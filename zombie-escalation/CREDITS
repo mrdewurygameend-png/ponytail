@@ -1,0 +1,7 @@
+Zombie Escalation — Scene 1
+
+Picture: drawn in code (Canvas 2D). toon.js and the face parts in parts.js are adapted from the
+Lemo-Opuscar scifi-toon demo (MIT License, github.com/lemomo-ai/lemo-opuscar).
+Scream: Kokoro TTS (kokoro-onnx, Apache-2.0; Kokoro-82M model, Apache-2.0), voice am_fenrir, pitched up with ffmpeg.
+Music and sound effects: synthesized in numpy for this film (no samples).
+Fonts: none.
