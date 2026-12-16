@@ -52,28 +52,35 @@ const POSE = {
   cheer: { ...STAND, ...UP_L, ...UP_R, top: ['armL', 'armR'], fx: '<path d="M118,640 L102,608 M162,628 L162,594 M206,640 L222,608 M874,640 L858,608 M918,628 L918,594 M962,640 L978,608"/>' },
 };
 
-const ARM_FILL = { armL: 'url(#hoodie)', armR: '#17181e' };
-const armTop = (ids) => ids.map((id) =>
-  `<use href="#${id}" fill="${ARM_FILL[id]}"/><use href="#${id}" fill="none" stroke="#1b1b1f" stroke-width="5.5" stroke-linejoin="round" filter="url(#pencil)"/>`).join('\n');
-
-const swap = (svg, tag, body) => {
-  const re = new RegExp(`<!--${tag}-->[\\s\\S]*?<!--/${tag}-->`);
-  if (!re.test(svg)) throw new Error(`marker ${tag} missing in erenta.svg`);
-  return svg.replace(re, `<!--${tag}-->\n${body}\n<!--/${tag}-->`);
-};
+// Composes one pose + expression into the base SVG. Self-contained: it is also embedded in Erenta.html.
+function build(base, p, e) {
+  const ARM_FILL = { armL: 'url(#hoodie)', armR: '#17181e' };
+  const swap = (svg, tag, body) => {
+    const re = new RegExp(`<!--${tag}-->[\\s\\S]*?<!--/${tag}-->`);
+    if (!re.test(svg)) throw new Error(`marker ${tag} missing in erenta.svg`);
+    return svg.replace(re, () => `<!--${tag}-->\n${body}\n<!--/${tag}-->`);
+  };
+  const pose = `  <path id="armL" d="${p.armL}"/>\n  <path id="armR" d="${p.armR}"/>\n` +
+    `  <circle id="handL" cx="${p.handL[0]}" cy="${p.handL[1]}" r="44"/>\n  <circle id="handR" cx="${p.handR[0]}" cy="${p.handR[1]}" r="44"/>`;
+  const armTop = (p.top || []).map((id) =>
+    `<use href="#${id}" fill="${ARM_FILL[id]}"/><use href="#${id}" fill="none" stroke="#1b1b1f" stroke-width="5.5" stroke-linejoin="round" filter="url(#pencil)"/>`).join('\n');
+  return swap(swap(swap(swap(base, 'pose', pose), 'expr', e.join('\n')), 'fx', p.fx), 'armtop', armTop);
+}
 
 const base = fs.readFileSync(path.join(__dirname, 'erenta.svg'), 'utf8');
 const out = path.join(__dirname, 'variants');
 fs.mkdirSync(out, { recursive: true });
-for (const [pn, p] of Object.entries(POSE)) {
-  const pose = `  <path id="armL" d="${p.armL}"/>\n  <path id="armR" d="${p.armR}"/>\n` +
-    `  <circle id="handL" cx="${p.handL[0]}" cy="${p.handL[1]}" r="44"/>\n  <circle id="handR" cx="${p.handR[0]}" cy="${p.handR[1]}" r="44"/>`;
-  for (const [en, e] of Object.entries(EXPR)) {
-    let svg = swap(swap(swap(swap(base, 'pose', pose), 'expr', e.join('\n')), 'fx', p.fx), 'armtop', armTop(p.top || []));
-    fs.writeFileSync(path.join(out, `erenta_${pn}_${en}.svg`), svg);
-  }
-}
+for (const [pn, p] of Object.entries(POSE))
+  for (const [en, e] of Object.entries(EXPR))
+    fs.writeFileSync(path.join(out, `erenta_${pn}_${en}.svg`), build(base, p, e));
+
 // self-check: the stand+normal build must reproduce the source file's parts
 const check = fs.readFileSync(path.join(out, 'erenta_stand_normal.svg'), 'utf8');
 for (const id of ['armL', 'armR']) if (!check.includes(STAND[id]) || !base.includes(STAND[id])) throw new Error(`${id} drifted from erenta.svg`);
-console.log(`wrote ${Object.keys(POSE).length * Object.keys(EXPR).length} files to ${out}`);
+
+// Erenta.html: the whole character in one file (same data + same build function as variants/)
+const js = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
+const html = fs.readFileSync(path.join(__dirname, 'Erenta.template.html'), 'utf8')
+  .replace('/*DATA*/', () => `const BASE = ${js(base)};\nconst POSE = ${js(POSE)};\nconst EXPR = ${js(EXPR)};\n${build.toString()}`);
+fs.writeFileSync(path.join(__dirname, 'Erenta.html'), html);
+console.log(`wrote ${Object.keys(POSE).length * Object.keys(EXPR).length} files to ${out} + Erenta.html`);
