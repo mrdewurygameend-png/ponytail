@@ -65,6 +65,10 @@
     <path d="M300,900 C262,1040 255,1250 262,1440" stroke="#6ef0ff" stroke-width="26" fill="none" opacity=".3" filter="url(#soft)"/>
     <path d="M400,1405 L690,1405 L700,1430 L390,1430Z" fill="#000" opacity=".3"/>
   </g>
+  <!-- raised arms are drawn over the body so the shoulder reads as a seam (filled by make.js) -->
+<!--armtop-->
+
+<!--/armtop-->
   <!-- chest badge (sci-fi emblem) -->
   <g transform="translate(655 1010)">
     <circle r="34" fill="#6ef0ff" filter="url(#glow)" opacity=".7"/>

@@ -24,8 +24,8 @@
   <!-- shared shapes: drawn once as fill, once as pencil line -->
   <path id="hoodBack" d="M300,700 C290,430 420,330 540,330 C660,330 790,430 780,700 C780,830 700,890 540,890 C380,890 300,830 300,700Z"/>
   <!--pose-->
-  <path id="armL" d="M335,915 C280,895 220,810 195,735 L125,760 C150,870 220,990 368,1012Z"/>
-  <path id="armR" d="M745,915 C800,895 860,810 885,735 L955,760 C930,870 860,990 712,1012Z"/>
+  <path id="armL" d="M340,902 C280,890 220,810 195,735 L125,760 C150,870 220,985 345,1000 C380,985 390,925 340,902Z"/>
+  <path id="armR" d="M740,902 C800,890 860,810 885,735 L955,760 C930,870 860,985 735,1000 C700,985 690,925 740,902Z"/>
   <circle id="handL" cx="162" cy="712" r="44"/>
   <circle id="handR" cx="918" cy="712" r="44"/>
 <!--/pose-->
@@ -65,6 +65,11 @@
     <path d="M300,900 C262,1040 255,1250 262,1440" stroke="#6ef0ff" stroke-width="26" fill="none" opacity=".3" filter="url(#soft)"/>
     <path d="M400,1405 L690,1405 L700,1430 L390,1430Z" fill="#000" opacity=".3"/>
   </g>
+  <!-- raised arms are drawn over the body so the shoulder reads as a seam (filled by make.js) -->
+<!--armtop-->
+<use href="#armL" fill="url(#hoodie)"/><use href="#armL" fill="none" stroke="#1b1b1f" stroke-width="5.5" stroke-linejoin="round" filter="url(#pencil)"/>
+<use href="#armR" fill="#17181e"/><use href="#armR" fill="none" stroke="#1b1b1f" stroke-width="5.5" stroke-linejoin="round" filter="url(#pencil)"/>
+<!--/armtop-->
   <!-- chest badge (sci-fi emblem) -->
   <g transform="translate(655 1010)">
     <circle r="34" fill="#6ef0ff" filter="url(#glow)" opacity=".7"/>

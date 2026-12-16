@@ -42,15 +42,19 @@ const EXPR = {
 
 const STAND = { armL: 'M335,915 C250,975 215,1200 235,1425 L322,1425 C322,1250 342,1100 372,1000Z', handL: [278, 1452],
   armR: 'M745,915 C830,975 865,1200 845,1425 L758,1425 C758,1250 738,1100 708,1000Z', handR: [802, 1452] };
-const UP_R = { armR: 'M745,915 C800,895 860,810 885,735 L955,760 C930,870 860,990 712,1012Z', handR: [918, 712] };
-const UP_L = { armL: 'M335,915 C280,895 220,810 195,735 L125,760 C150,870 220,990 368,1012Z', handL: [162, 712] };
+const UP_R = { armR: 'M740,902 C800,890 860,810 885,735 L955,760 C930,870 860,985 735,1000 C700,985 690,925 740,902Z', handR: [918, 712], top: ['armR'] };
+const UP_L = { armL: 'M340,902 C280,890 220,810 195,735 L125,760 C150,870 220,985 345,1000 C380,985 390,925 340,902Z', handL: [162, 712], top: ['armL'] };
 const POSE = {
   stand: { ...STAND, fx: '' },
   wave: { ...STAND, ...UP_R, fx: '<path d="M968,640 Q993,680 973,725 M998,615 Q1030,680 1003,750"/>' },
   point: { ...STAND, armL: 'M335,915 C270,925 200,935 135,940 L140,1020 C215,1020 290,1015 372,1005Z', handL: [115, 980],
     fx: '<path d="M82,963 L32,960 Q18,976 32,992 L82,994Z" fill="#f6c49e" stroke="none"/><path d="M82,963 L32,960 Q18,976 32,992 L82,994"/>' },
-  cheer: { ...STAND, ...UP_L, ...UP_R, fx: '<path d="M118,640 L102,608 M162,628 L162,594 M206,640 L222,608 M874,640 L858,608 M918,628 L918,594 M962,640 L978,608"/>' },
+  cheer: { ...STAND, ...UP_L, ...UP_R, top: ['armL', 'armR'], fx: '<path d="M118,640 L102,608 M162,628 L162,594 M206,640 L222,608 M874,640 L858,608 M918,628 L918,594 M962,640 L978,608"/>' },
 };
+
+const ARM_FILL = { armL: 'url(#hoodie)', armR: '#17181e' };
+const armTop = (ids) => ids.map((id) =>
+  `<use href="#${id}" fill="${ARM_FILL[id]}"/><use href="#${id}" fill="none" stroke="#1b1b1f" stroke-width="5.5" stroke-linejoin="round" filter="url(#pencil)"/>`).join('\n');
 
 const swap = (svg, tag, body) => {
   const re = new RegExp(`<!--${tag}-->[\\s\\S]*?<!--/${tag}-->`);
@@ -65,7 +69,7 @@ for (const [pn, p] of Object.entries(POSE)) {
   const pose = `  <path id="armL" d="${p.armL}"/>\n  <path id="armR" d="${p.armR}"/>\n` +
     `  <circle id="handL" cx="${p.handL[0]}" cy="${p.handL[1]}" r="44"/>\n  <circle id="handR" cx="${p.handR[0]}" cy="${p.handR[1]}" r="44"/>`;
   for (const [en, e] of Object.entries(EXPR)) {
-    let svg = swap(swap(swap(base, 'pose', pose), 'expr', e.join('\n')), 'fx', p.fx);
+    let svg = swap(swap(swap(swap(base, 'pose', pose), 'expr', e.join('\n')), 'fx', p.fx), 'armtop', armTop(p.top || []));
     fs.writeFileSync(path.join(out, `erenta_${pn}_${en}.svg`), svg);
   }
 }
