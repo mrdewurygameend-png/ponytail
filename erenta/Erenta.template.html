@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erenta — Character</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #1b1f33; color: #e9fdff; display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; justify-content: center; }
+  #stage { width: min(90vw, 405px); aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden;
+    background: repeating-conic-gradient(#d8dce8 0 25%, #fff 0 50%) 0 0 / 32px 32px; }
+  #stage svg { width: 100%; height: 100%; display: block; }
+  form { display: flex; flex-direction: column; gap: 14px; min-width: 220px; }
+  label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+  select, button { font: inherit; padding: 10px 12px; border-radius: 8px; border: 2px solid #6ef0ff; background: #0e1a2a; color: #e9fdff; }
+  button { cursor: pointer; }
+  button:focus-visible, select:focus-visible { outline: 3px solid #ffd36e; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div id="stage" role="img" aria-label="Erenta"></div>
+<form onsubmit="return false">
+  <h1 style="margin:0">Erenta</h1>
+  <label>ท่าทาง <select id="pose"></select></label>
+  <label>สีหน้า <select id="expr"></select></label>
+  <button type="button" id="svgBtn">ดาวน์โหลด SVG</button>
+  <button type="button" id="pngBtn">ดาวน์โหลด PNG (1080×1920 พื้นใส)</button>
+</form>
+<script>
+/*DATA*/
+
+const TH = { stand: 'ยืน', wave: 'โบกมือ', point: 'ชี้นิ้ว', cheer: 'ชูสองแขน',
+  normal: 'ปกติ', happy: 'ดีใจ', surprised: 'ตกใจ', angry: 'โกรธ', sad: 'เศร้า', bored: 'เบื่อ' };
+// Public API: Erenta.svg('wave', 'happy') returns the SVG markup.
+window.Erenta = { poses: Object.keys(POSE), expressions: Object.keys(EXPR), svg: (p, e) => build(BASE, POSE[p], EXPR[e]) };
+
+const $ = (id) => document.getElementById(id);
+for (const [sel, keys] of [[$('pose'), Erenta.poses], [$('expr'), Erenta.expressions]])
+  for (const k of keys) sel.add(new Option(`${TH[k]} (${k})`, k));
+const current = () => Erenta.svg($('pose').value, $('expr').value);
+const name = (ext) => `erenta_${$('pose').value}_${$('expr').value}.${ext}`;
+const render = () => { $('stage').innerHTML = current(); $('stage').setAttribute('aria-label', `Erenta: ${TH[$('pose').value]}, ${TH[$('expr').value]}`); };
+const save = (blob, file) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+$('pose').onchange = $('expr').onchange = render;
+$('svgBtn').onclick = () => save(new Blob([current()], { type: 'image/svg+xml' }), name('svg'));
+$('pngBtn').onclick = () => {
+  const img = new Image();
+  img.onload = () => {
+    const c = Object.assign(document.createElement('canvas'), { width: 1080, height: 1920 });
+    c.getContext('2d').drawImage(img, 0, 0, 1080, 1920);
+    URL.revokeObjectURL(img.src);
+    c.toBlob((b) => save(b, name('png')), 'image/png');
+  };
+  img.src = URL.createObjectURL(new Blob([current()], { type: 'image/svg+xml' }));
+};
+render();
+</script>
+</body>
+</html>
