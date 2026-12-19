@@ -1,0 +1,4 @@
+Images (11 plates and character sheets) and the voice-over: supplied by the user; the user is responsible for their rights.
+Font: Kanit Bold, Cadson Demak, SIL Open Font License 1.1 (fonts/OFL.txt), https://github.com/google/fonts/tree/main/ofl/kanit
+Sound effects and ambience: synthesised procedurally in code (no third-party samples).
+Tools: rendering and mastering tools from the Lemo-Opuscar library (see its LICENSE), headless Chromium, ffmpeg.

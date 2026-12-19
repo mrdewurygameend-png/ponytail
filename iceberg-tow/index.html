@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Kanit; src: url(fonts/Kanit-Bold.ttf); font-weight: 700; }
+html, body { margin: 0; background: #000; overflow: hidden; }
+canvas { display: block; }
+</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+import { clamp, lerp, seg, ss, eio, eo, ei, back, hash, vnoise, TAU } from '/core/lib.js';
+
+const W = innerWidth, H = innerHeight;            // 1080x1920
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const g = cv.getContext('2d');
+window.DUR = 30;
+
+const NAMES = ['tow_rear', 'tow_front', 'deck', 'underwater', 'topdown', 'engineer', 'captain', 'rig',
+  'erenta_shock', 'erenta_pull', 'erenta_giveup'];
+const I = {};
+await Promise.all([...NAMES.map(n => new Promise((ok, no) => {
+  const im = new Image(); im.onload = () => { I[n] = im; ok(); }; im.onerror = no; im.src = `img/${n}.${n.match(/^(tow|deck|under|topdown)/) ? 'jpg' : 'png'}`;
+})), document.fonts.load('700 60px Kanit')]);
+
+const S0 = W / 1449;                               // "cover" scale for the 1449x2576 portrait plates
+
+// ---- camera on a plate: image point (cx,cy) at screen centre, scale s
+let CAM = { cx: 0, cy: 0, s: 1, ox: 0, oy: 0 };
+function plate(im, cx, cy, s, ox = 0, oy = 0, blur = 0) {
+  s = Math.max(s, 1.04 * W / im.width, 1.04 * H / im.height);   // never show past the picture's edge
+  const hw = W / 2 / s, hh = H / 2 / s;
+  cx = clamp(cx, hw + 20 / s, im.width - hw - 20 / s); cy = clamp(cy, hh + 20 / s, im.height - hh - 20 / s);
+  CAM = { cx, cy, s, ox, oy };
+  g.save(); if (blur) g.filter = `blur(${blur}px)`;
+  g.drawImage(im, W / 2 - cx * s + ox, H / 2 - cy * s + oy, im.width * s, im.height * s);
+  g.restore();
+}
+const toScr = (x, y) => [W / 2 + (x - CAM.cx) * CAM.s + CAM.ox, H / 2 + (y - CAM.cy) * CAM.s + CAM.oy];
+
+// ---- a cutout standing on (x, footY), h px tall, with rotation about the feet and squash
+function sprite(im, x, footY, h, rot = 0, sq = 1, alpha = 1, flip = 1) {
+  const w = im.width * h / im.height;
+  g.save(); g.globalAlpha = alpha; g.translate(x, footY); g.rotate(rot); g.scale(flip / Math.sqrt(sq), sq);
+  g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 30; g.shadowOffsetY = 12;
+  g.drawImage(im, -w / 2, -h, w, h); g.restore();
+}
+function wash(col, a) { if (a <= 0) return; g.save(); g.globalAlpha = a; g.fillStyle = col; g.fillRect(0, 0, W, H); g.restore(); }
+function vignette(col, a) {
+  if (a <= 0) return; const r = g.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .75);
+  r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, col); g.save(); g.globalAlpha = a; g.fillStyle = r; g.fillRect(0, 0, W, H); g.restore();
+}
+const shake = (t, amp, f = 23) => [(vnoise(t * f) - .5) * 2 * amp, (vnoise(t * f + 50) - .5) * 2 * amp];
+const bob = (t, a = 6, f = .9) => Math.sin(t * TAU * f) * a;
+
+// ---- comic marks drawn in code
+function sweat(x, y, t, k = 1) {
+  for (let i = 0; i < 2; i++) {
+    const p = ((t * 1.4 + i * .5) % 1), a = 1 - p;
+    g.save(); g.globalAlpha = a; g.fillStyle = '#bfe8ff'; g.strokeStyle = '#111'; g.lineWidth = 4;
+    const px = x + i * 50 * k, py = y + p * 60;
+    g.beginPath(); g.moveTo(px, py - 26); g.quadraticCurveTo(px + 16, py, px, py + 10); g.quadraticCurveTo(px - 16, py, px, py - 26);
+    g.fill(); g.stroke(); g.restore();
+  }
+}
+function bang(x, y, t0, t, size = 90) {
+  const k = back(seg(t, t0, t0 + .25)); if (k <= 0) return;
+  g.save(); g.translate(x, y); g.scale(k, k); g.rotate(-.12);
+  g.fillStyle = '#ffd400'; g.strokeStyle = '#111'; g.lineWidth = 8;
+  g.font = `700 ${size * 2}px Kanit`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.strokeText('!', 0, 0); g.fillText('!', 0, 0); g.restore();
+}
+function bomb(x, y, t0, t) {
+  const k = back(seg(t, t0, t0 + .3)); if (k <= 0) return;
+  g.save(); g.translate(x, y); g.scale(k, k);
+  g.fillStyle = 'rgba(255,255,255,.92)'; g.strokeStyle = '#111'; g.lineWidth = 8;
+  g.beginPath(); g.arc(0, 0, 130, 0, TAU); g.fill(); g.stroke();
+  g.fillStyle = '#1b1b1b'; g.beginPath(); g.arc(-8, 18, 62, 0, TAU); g.fill();
+  g.fillRect(-28, -60, 40, 26);
+  g.strokeStyle = '#8a6a3a'; g.lineWidth = 7; g.beginPath(); g.moveTo(-8, -60); g.quadraticCurveTo(20, -95, 45, -80); g.stroke();
+  const fl = .7 + .3 * Math.sin(t * 40); g.fillStyle = '#ff9d00'; g.beginPath(); g.arc(48, -82, 14 * fl, 0, TAU); g.fill();
+  const x2 = seg(t, t0 + .7, t0 + .95);            // red X draws on
+  if (x2 > 0) {
+    g.strokeStyle = '#e8202a'; g.lineWidth = 22; g.lineCap = 'round'; const r = 95;
+    g.beginPath(); g.moveTo(-r, -r); g.lineTo(-r + 2 * r * clamp(x2 * 2), -r + 2 * r * clamp(x2 * 2));
+    if (x2 > .5) { g.moveTo(r, -r); g.lineTo(r - 2 * r * clamp(x2 * 2 - 1), -r + 2 * r * clamp(x2 * 2 - 1)); }
+    g.stroke();
+  }
+  g.restore();
+}
+function bubbles(t, a) {
+  if (a <= 0) return; g.save(); g.globalAlpha = a * .7; g.strokeStyle = '#dff6ff'; g.lineWidth = 3;
+  for (let i = 0; i < 26; i++) {
+    const x = hash(i) * W + Math.sin(t * 2 + i) * 14, sp = 160 + hash(i + 9) * 240;
+    const y = H + 40 - ((t * sp + hash(i + 3) * H * 1.3) % (H * 1.3)), r = 5 + hash(i + 5) * 14;
+    g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke();
+  }
+  g.restore();
+}
+// the "change lane" path on the top-down plate (image px), traced by a glowing head
+const LANE = [[1108, 592], [1153, 824], [1056, 1082], [902, 1236], [747, 1417], [683, 1674], [721, 1932], [824, 2164], [927, 2293]];
+function lanePoint(u) {
+  const n = LANE.length - 1, f = clamp(u) * n, i = Math.min(n - 1, Math.floor(f)), k = f - i;
+  return [lerp(LANE[i][0], LANE[i + 1][0], k), lerp(LANE[i][1], LANE[i + 1][1], k)];
+}
+function laneGlow(u) {
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  g.strokeStyle = 'rgba(255,230,60,.55)'; g.lineWidth = 26; g.shadowColor = '#ffe13c'; g.shadowBlur = 40;
+  g.beginPath(); for (let k = 0; k <= 60; k++) { const [x, y] = toScr(...lanePoint(u * k / 60)); k ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+  const [hx, hy] = toScr(...lanePoint(u)); g.fillStyle = '#fff6b0'; g.beginPath(); g.arc(hx, hy, 20, 0, TAU); g.fill();
+  g.restore();
+}
+function rope(x, y, ang, len, t) {           // a loose rope piece flying away
+  g.save(); g.translate(x, y); g.rotate(ang); g.strokeStyle = '#a8803e'; g.lineWidth = 16; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-len / 2, 0); g.bezierCurveTo(-len / 6, -60 * Math.sin(t * 9), len / 6, 60 * Math.sin(t * 9), len / 2, 0); g.stroke();
+  g.strokeStyle = '#6d4f20'; g.lineWidth = 4; g.setLineDash([10, 14]); g.stroke(); g.restore();
+}
+function card(x, y, w, h, t, draw) {          // frame-within-frame inset
+  g.save(); g.fillStyle = '#fff'; g.strokeStyle = '#111'; g.lineWidth = 8;
+  g.beginPath(); g.roundRect(x, y, w, h, 34); g.fill(); g.stroke(); g.clip();
+  const bgc = g.createLinearGradient(0, y, 0, y + h); bgc.addColorStop(0, '#cfe6f5'); bgc.addColorStop(1, '#8fb9d6');
+  g.fillStyle = bgc; g.fillRect(x, y, w, h); draw(); g.restore();
+  g.save(); g.strokeStyle = '#111'; g.lineWidth = 8; g.beginPath(); g.roundRect(x, y, w, h, 34); g.stroke(); g.restore();
+}
+function steam(x, y, t) {
+  g.save(); g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 6; g.lineCap = 'round';
+  for (let i = 0; i < 3; i++) {
+    const p = (t * .8 + i / 3) % 1; g.globalAlpha = Math.sin(p * Math.PI);
+    g.beginPath(); for (let k = 0; k < 12; k++) { const yy = y - p * 60 - k * 6, xx = x + (i - 1) * 16 + Math.sin(k * .7 + t * 4) * 7; k ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke();
+  }
+  g.restore();
+}
+
+// ---- subtitles (phrase timings from the voice track's pauses)
+const SUBS = [
+  [0.0, 2.7, 'วันนี้ผมต้องมาลากภูเขาน้ำแข็ง\nหนักล้านตัน...'],
+  [2.7, 5.0, 'ไม่ใช่เอาไปขาย\nแต่เอาไปหลบ!'],
+  [5.0, 8.2, 'ปัญหาคือแท่นขุดเจาะน้ำมัน\nดันขวางทางพอดี'],
+  [8.2, 10.1, 'ถ้าชนก็คือพังยับ!'],
+  [10.1, 13.0, 'จะเอาระเบิดไปบึ้ม\nก็เสี่ยงหนักกว่าเดิม'],
+  [13.0, 16.4, 'ความจริงก็คือ... กัปตัน\nไม่ได้ลากมันออกไปไหนไกล'],
+  [16.4, 18.3, "แต่แค่ 'เปลี่ยนเลน' ให้มัน!"],
+  [18.3, 23.0, 'คล้องเชือกไว้ แล้วค่อย ๆ ดึง\nเบี่ยงออกจากแท่นทีละนิด'],
+  [23.0, 26.45, 'แต่ถ้าก้อนใหญ่เกินไปจนลากไม่ไหว...\nก็โยนเชือกทิ้ง!'],
+  [26.45, 30.0, 'แล้วให้แท่นขุดเจาะ\nกดปุ่มถอยหนีไปเองซะเลย!'],
+];
+window.SUBS = SUBS;
+const SUB_Y = H * .80;
+function subtitle(t) {
+  const s = SUBS.find(c => t >= c[0] && t < c[1]); if (!s) return;
+  const k = eo(seg(t, s[0], s[0] + .12)), lines = s[2].split('\n'), fs = s[2].length > 40 ? 62 : 70;
+  g.save(); g.font = `700 ${fs}px Kanit`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.globalAlpha = k; g.translate(W / 2, SUB_Y + (1 - k) * 18);
+  lines.forEach((ln, i) => {
+    const y = (i - (lines.length - 1) / 2) * fs * 1.28;
+    g.strokeStyle = '#111'; g.lineWidth = 16; g.strokeText(ln, 0, y);
+    g.fillStyle = ln.includes("'") || ln.endsWith('!') ? '#ffe13c' : '#fff'; g.fillText(ln, 0, y);
+  });
+  g.restore();
+}
+
+// ---- sound / cue events for the mixer
+window.EV = [
+  { t: 0.0, type: 'bed' }, { t: 2.55, type: 'whoosh' }, { t: 3.3, type: 'pop' }, { t: 4.1, type: 'sip' },
+  { t: 4.95, type: 'whoosh', d: .6 }, { t: 5.9, type: 'step' }, { t: 7.0, type: 'pop' }, { t: 7.6, type: 'creak' },
+  { t: 8.25, type: 'whoosh', d: .25 }, { t: 9.0, type: 'crash' }, { t: 10.1, type: 'thump' },
+  { t: 10.4, type: 'creak' }, { t: 11.15, type: 'creak' }, { t: 11.2, type: 'pop' }, { t: 11.9, type: 'click' },
+  { t: 11.9, type: 'creak' }, { t: 12.0, type: 'siren', d: 1.0 },
+  { t: 12.85, type: 'dive' }, { t: 13.2, type: 'underwater', d: 4.2 },
+  { t: 17.2, type: 'whoosh', d: .5 }, { t: 17.4, type: 'splash' }, { t: 18.3, type: 'rise' }, { t: 20.0, type: 'splash' },
+  { t: 22.9, type: 'whoosh', d: .3 }, { t: 23.85, type: 'throw' }, { t: 24.8, type: 'pop' }, { t: 25.4, type: 'click' }, { t: 25.8, type: 'click' },
+  { t: 26.4, type: 'whoosh', d: .3 }, { t: 26.6, type: 'run' }, { t: 27.55, type: 'beep' }, { t: 27.6, type: 'thump' },
+  { t: 28.3, type: 'whoosh', d: .5 }, { t: 28.4, type: 'anchor' }, { t: 28.7, type: 'machine', d: 1.3 },
+];
+
+window.TEXTS = () => [];   // all on-screen words are subtitles, checked by their .srt
+
+// ---- the film
+window.render = (t) => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
+  if (t < 2.6) {                                   // 1a: wide on the tow, slow push to the bow
+    const u = eio(seg(t, 0, 2.6));
+    plate(I.tow_rear, lerp(724, 721, u), lerp(1288, 1650, u), S0 * lerp(1.0, 1.4, u), 0, bob(t, 5));
+    if (t > 2.4) wash('#fff', seg(t, 2.4, 2.6) * .5);
+  } else if (t < 5.6) {                            // 1b: front of the tug, push into Erenta; captain inset
+    const u = ss(seg(t, 2.6, 5.0)), whip = 1 - eo(seg(t, 2.6, 2.85));
+    const out = ei(seg(t, 5.0, 5.6));             // glide: plate leaves left
+    plate(I.tow_front, lerp(724, 721, u), lerp(1450, 1540, u), S0 * lerp(1.1, 1.75, u), -whip * 500 - out * W, bob(t, 6, .7) + shake(t, 3)[1]);
+    const [ex, ey] = toScr(780, 1470); if (t > 3.0 && out < .5) sweat(ex, ey, t);
+    if (t > 3.3) {
+      const k = back(seg(t, 3.3, 3.65)), x = lerp(-420, 50, k) - out * W, y = 200;
+      card(x, y, 380, 520, t, () => {
+        const sip = seg(t, 4.0, 4.4) - seg(t, 4.6, 5.0);
+        sprite(I.captain, x + 190, y + 620, 680, -.05 * sip + Math.sin(t * 2) * .01);
+        steam(x + 150, y + 330, t);
+      });
+    }
+    if (t > 5.0) {
+      const k = eo(seg(t, 5.0, 5.6));
+      plate(I.deck, lerp(489, 600, k), 1050, S0 * 1.15, (1 - k) * W, 0);
+    }
+  } else if (t < 8.2) {                            // 2a: on the rig deck, glide toward the iceberg; engineer
+    const u = ss(seg(t, 5.6, 8.2));
+    plate(I.deck, lerp(600, 1050, u), lerp(1050, 1150, u), S0 * lerp(1.15, 1.35, u));
+    const inn = back(seg(t, 5.8, 6.3)), point = ss(seg(t, 6.9, 7.2)), clutch = seg(t, 7.6, 7.75);
+    const sk = clutch > 0 ? shake(t, 10, 30)[0] : 0;
+    sprite(I.engineer, lerp(-300, 270, inn) + sk, H + 120, 1250, point * .1 - clutch * .06, 1 + clutch * .04);
+    if (t > 7.0) bang(470, 700, 7.0, t, 80);
+    if (t > 7.6) sweat(420, 860, t, -1);
+    if (t > 7.9) wash('#fff', seg(t, 7.95, 8.2) * .4);
+  } else if (t < 10.15) {                          // 2b: crash zoom on the iceberg, red alarm
+    const u = eo(seg(t, 8.2, 8.6)), hit = seg(t, 9.0, 9.1) * (1 - seg(t, 9.1, 10.0));
+    const [sx, sy] = shake(t, 4 + hit * 30);
+    plate(I.deck, 1146, 1236, S0 * lerp(1.35, 2.3, u), sx, sy);
+    wash('#ff1e1e', .12 + .18 * (.5 + .5 * Math.sin(t * 14)) + hit * .3);
+    vignette('rgba(120,0,0,1)', .6);
+  } else if (t < 13.0) {                           // 2c: Erenta hauls the rope; bomb idea rejected; siren
+    const u = seg(t, 10.15, 13.0);
+    plate(I.tow_rear, 721, lerp(1500, 1400, u), S0 * 1.25, 0, 0, 10);
+    wash('#0a2440', .25);
+    const heave = Math.sin((t - 10.15) * TAU * .75);
+    const k = back(seg(t, 10.15, 10.45));
+    sprite(I.erenta_pull, W * .52 + heave * 26, H * .86, 1080 * k, -.06 + heave * .05, 1 - heave * .02);
+    sweat(W * .55, H * .33, t);
+    bomb(W * .76, H * .2, 11.2, t);
+    if (t > 12.0) { const s = .5 + .5 * Math.sin((t - 12) * TAU * 2.2); vignette(s > .5 ? 'rgba(255,0,0,1)' : 'rgba(0,60,255,1)', .55 * seg(t, 12, 12.2)); }
+    if (t > 12.85) wash('#0b3a66', ss(seg(t, 12.85, 13.0)));
+  } else if (t < 17.4) {                           // 3a: dive under the water: the 90% below
+    const u = eio(seg(t, 13.0, 17.0));
+    plate(I.underwater, lerp(724, 700, u), lerp(760, 1880, u), S0 * lerp(1.45, 1.2, u), 0, bob(t, 3, .4));
+    wash('#03193a', .18 + .18 * u);
+    bubbles(t, 1);
+    wash('#0b3a66', 1 - ss(seg(t, 13.0, 13.35)));
+    if (t > 17.1) wash('#fff', seg(t, 17.1, 17.4) * .6);
+  } else if (t < 23.0) {                           // 3b: up to the high angle: the lane change, traced
+    const u = eio(seg(t, 17.4, 22.8));
+    plate(I.topdown, lerp(760, 760, u), lerp(900, 1500, u), S0 * lerp(1.55, 1.1, u), 0, bob(t, 3, .5));
+    wash('#062a55', .22);
+    laneGlow(ss(seg(t, 18.3, 22.3)));
+    wash('#fff', .6 * (1 - ss(seg(t, 17.4, 17.7))));
+    if (t > 22.8) wash('#fff', seg(t, 22.8, 23.0) * .5);
+  } else if (t < 26.45) {                          // 4a: warm again: Erenta gives up, captain shrugs
+    plate(I.tow_front, 724, 1300, S0 * 1.25, 0, bob(t, 5, .6), 12);
+    wash('#ff9a3c', .14);
+    const thrown = t >= 23.85, pop = back(seg(t, 23.85, 24.1), 3);
+    if (!thrown) sprite(I.erenta_pull, W * .52, H * .88, 1050, -.05 + Math.sin(t * 9) * .04);
+    else sprite(I.erenta_giveup, W * .36 + (t > 24.8 ? -ss(seg(t, 24.8, 25.2)) * 60 : 0), H * .88, 1180 * lerp(.9, 1, pop), Math.sin(t * 12) * .025, lerp(.8, 1, pop));
+    if (thrown) { const f = seg(t, 23.85, 25.0); rope(lerp(W * .55, W * 1.2, eo(f)), lerp(H * .52, H * .1, eo(f)) + f * f * 300, f * 7, 300, t); }
+    if (t > 24.8) {
+      const k = back(seg(t, 24.8, 25.2)), shrug = Math.max(0, Math.sin(seg(t, 25.3, 26.1) * TAU * 2)) * 30;
+      sprite(I.captain, lerp(W + 300, W * .78, k), H * .9 - shrug, 1050, 0);
+      steam(lerp(W + 300, W * .78, k) - 70, H * .9 - 1050 * .52 - shrug, t);
+    }
+    if (t > 26.25) wash('#fff', seg(t, 26.25, 26.45) * .5);
+  } else if (t < 28.3) {                           // 4b: engineer runs to the big red button: BEEP
+    const press = seg(t, 27.55, 27.7) * (1 - seg(t, 27.85, 28.1));
+    const [sx, sy] = t > 27.55 ? shake(t, 14 * (1 - seg(t, 27.55, 28.2))) : [0, 0];
+    plate(I.deck, lerp(1020, 966, ss(seg(t, 26.45, 27.4))), 1420, S0 * 1.7, sx, sy);
+    const run = eo(seg(t, 26.55, 27.4)), step = Math.abs(Math.sin((t - 26.55) * TAU * 2.6)) * (1 - seg(t, 27.3, 27.4));
+    sprite(I.engineer, lerp(-350, W * .3, run), H * .98 - step * 40, 1150, (1 - seg(t, 27.3, 27.45)) * .12 + press * .1);
+    const [bx, by] = toScr(966, 1460);
+    if (t > 27.55) { g.save(); g.globalAlpha = (1 - seg(t, 27.55, 28.0)); g.strokeStyle = '#ffe13c'; g.lineWidth = 12;
+      for (let i = 0; i < 10; i++) { const a = i / 10 * TAU, r0 = 120 + seg(t, 27.55, 27.9) * 60; g.beginPath(); g.moveTo(bx + Math.cos(a) * r0, by + Math.sin(a) * r0); g.lineTo(bx + Math.cos(a) * (r0 + 70), by + Math.sin(a) * (r0 + 70)); g.stroke(); } g.restore(); }
+    wash('#fff', press * .5);
+    wash('#ff9a3c', .08);
+  } else {                                         // 4c: fast pull-back: the rig backs off on its own
+    const u = eo(seg(t, 28.3, 29.1)), r = ss(seg(t, 28.5, 30.0));
+    plate(I.tow_rear, lerp(800, 724, u), lerp(1500, 1288, u), S0 * lerp(1.8, 1.0, u), 0, bob(t, 4));
+    wash('#ff9a3c', .08);
+    const [rx, ry] = toScr(lerp(1250, 1440, r), lerp(1250, 1000, r)), rh = 750 * CAM.s * lerp(1, .5, r);
+    const im = I.rig, rw = im.width * rh / (im.height * .88);
+    g.save(); g.beginPath(); g.rect(rx - rw, ry - rh * 1.2, rw * 2, rh * 1.2); g.clip();   // legs go under the water line
+    g.drawImage(im, rx - rw / 2, ry - rh, rw, rh / .88); g.restore();
+    g.save(); g.globalAlpha = .7 * (1 - r * .5); g.fillStyle = '#e9f6ff';            // foam at the legs
+    g.beginPath(); g.ellipse(rx, ry, rw * .3, rh * .025, 0, 0, TAU); g.fill(); g.restore();
+  }
+  subtitle(t);
+};
+window.READY = true;
+</script></body></html>
